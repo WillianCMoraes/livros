@@ -454,3 +454,329 @@
           <li><a href="mailto:suporte@hamally.store">suporte@hamally.store</a></li>
           <li id="footer-guarantee">Garantia legal de 7 dias • Entrega digital protegida</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Hamally Editora • Todos os direitos reservados.</span>
+      <span id="footer-edition-note">Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally.</span>
+    </div>
+  </footer>
+
+  <script>
+    const CATALOGO_LIVROS = [
+      {
+        pasta: "Manual-Tecnico-da-Cafeicultura-Moderna",
+        publicado: true,
+        idiomas: ["Português", "English", "Español"],
+        capas: {
+          pt: "./Manual-Tecnico-da-Cafeicultura-Moderna/assets/capa_estatica_pt.png",
+          en: "./Manual-Tecnico-da-Cafeicultura-Moderna/assets/capa_estatica_en.png",
+          es: "./Manual-Tecnico-da-Cafeicultura-Moderna/assets/capa_estatica_es.png"
+        },
+        fallback: "https://placehold.co/350x500/0f172a/fbbf24?text=CAFEICULTURA+MODERNA",
+        textos: {
+          pt: {
+            cat: "Engenharia Agronômica & IoT",
+            titulo: "Manual Técnico da Cafeicultura Moderna",
+            desc: "Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.",
+            btn: "Ver Obra e Opções de Compra →"
+          },
+          en: {
+            cat: "Agronomic Engineering & IoT",
+            titulo: "Technical Manual of Modern Coffee Cultivation",
+            desc: "Physiology of Arabica, Conilon, and Robusta, clonal propagation, lunar synchronization, drip irrigation, IoT automation, post-harvest, and SCA/CQI grading.",
+            btn: "View Book & Purchase Options →"
+          },
+          es: {
+            cat: "Ingeniería Agronómica e IoT",
+            titulo: "Manual Técnico de la Caficultura Moderna",
+            desc: "Fisiología de Arábica, Conilon y Robusta, propagación clonal, sincronización lunar, riego localizado, automatización IoT, poscosecha y análisis sensorial SCA/CQI.",
+            btn: "Ver Obra y Opciones de Compra →"
+          }
+        }
+      },
+      {
+        pasta: "A_Raiz_e_o_Cruzeiro",
+        publicado: true,
+        idiomas: ["Português"],
+        capas: {
+          pt: "./A_Raiz_e_o_Cruzeiro/assets/capa_estatica_pt.png",
+          en: "./A_Raiz_e_o_Cruzeiro/assets/capa_estatica_pt.png",
+          es: "./A_Raiz_e_o_Cruzeiro/assets/capa_estatica_pt.png"
+        },
+        fallback: "https://placehold.co/350x500/0f172a/fbbf24?text=A+RAIZ+E+O+CRUZEIRO",
+        textos: {
+          pt: {
+            cat: "História, Memória & Raízes Culturais",
+            titulo: "A Raiz e o Cruzeiro",
+            desc: "Estudo histórico e cultural sobre formação territorial, ancestralidade, simbolismo tradicional e patrimônio imaterial brasileiro.",
+            btn: "Ver Obra e Opções de Compra →"
+          },
+          en: {
+            cat: "History, Memory & Cultural Roots",
+            titulo: "A Raiz e o Cruzeiro (The Root and the Cross)",
+            desc: "Historical and cultural study on territorial formation, ancestry, traditional symbolism, and Brazilian intangible heritage.",
+            btn: "View Book & Purchase Options →"
+          },
+          es: {
+            cat: "Historia, Memoria y Raíces Culturales",
+            titulo: "A Raiz e o Cruzeiro (La Raíz y el Crucero)",
+            desc: "Estudio histórico y cultural sobre formación territorial, ancestralidad, simbolismo tradicional y patrimonio inmaterial.",
+            btn: "Ver Obra y Opciones de Compra →"
+          }
+        }
+      },
+      {
+        pasta: "Descarte-Digital",
+        publicado: true,
+        idiomas: ["Português"],
+        capas: {
+          pt: "./Descarte-Digital/assets/capa_estatica_pt.png",
+          en: "./Descarte-Digital/assets/capa_estatica_pt.png",
+          es: "./Descarte-Digital/assets/capa_estatica_pt.png"
+        },
+        fallback: "https://placehold.co/350x500/0f172a/38bdf8?text=DESCARTE+DIGITAL",
+        textos: {
+          pt: {
+            cat: "Hardware & Sistemas Embarcados",
+            titulo: "O Fim do Descarte Digital",
+            desc: "Engenharia reversa, reaproveitamento de módulos eletrônicos, sensores industriais e arquitetura de hardware sustentável de baixo custo.",
+            btn: "Ver Obra e Opções de Compra →"
+          },
+          en: {
+            cat: "Hardware & Embedded Systems",
+            titulo: "The End of Digital Waste",
+            desc: "Reverse engineering, electronic module repurposing, industrial sensors, and sustainable low-cost hardware architecture.",
+            btn: "View Book & Purchase Options →"
+          },
+          es: {
+            cat: "Hardware y Sistemas Embebidos",
+            titulo: "El Fin del Descarte Digital",
+            desc: "Ingeniería inversa, reutilización de módulos electrónicos, sensores industriales y arquitectura de hardware sostenible.",
+            btn: "Ver Obra y Opciones de Compra →"
+          }
+        }
+      },
+      {
+        pasta: "Nitreto-de-Galio-GaN",
+        publicado: true,
+        idiomas: ["Português"],
+        capas: {
+          pt: "./Nitreto-de-Galio-GaN/assets/capa_estatica_pt.png",
+          en: "./Nitreto-de-Galio-GaN/assets/capa_estatica_pt.png",
+          es: "./Nitreto-de-Galio-GaN/assets/capa_estatica_pt.png"
+        },
+        fallback: "https://placehold.co/350x500/0f172a/10b981?text=NITRETO+DE+GALIO+(GaN)",
+        textos: {
+          pt: {
+            cat: "Eletrônica de Potência & Semicondutores",
+            titulo: "Nitreto de Gálio (GaN): Arquitetura e Aplicações",
+            desc: "Física de semicondutores Wide Bandgap, transistores HEMT, comutação de alta frequência, layout PCB de baixa indutância e fontes de alta eficiência.",
+            btn: "Ver Obra e Opções de Compra →"
+          },
+          en: {
+            cat: "Power Electronics & Semiconductors",
+            titulo: "Gallium Nitride (GaN): Architecture & Applications",
+            desc: "Wide Bandgap semiconductor physics, HEMT transistors, high-frequency switching, low-inductance PCB layout, and high-efficiency converters.",
+            btn: "View Book & Purchase Options →"
+          },
+          es: {
+            cat: "Electrónica de Potencia y Semiconductores",
+            titulo: "Nitruro de Galio (GaN): Arquitectura y Aplicaciones",
+            desc: "Física de semiconductores Wide Bandgap, transistores HEMT, conmutación de alta frecuencia y diseño PCB de baja inductancia.",
+            btn: "Ver Obra y Opciones de Compra →"
+          }
+        }
+      },
+      {
+        pasta: "Tratado-Tecnico-Umbanda",
+        publicado: false,
+        idiomas: ["Português"],
+        capas: {
+          pt: "./Tratado-Tecnico-Umbanda/assets/capa_estatica_pt.png",
+          en: "./Tratado-Tecnico-Umbanda/assets/capa_estatica_pt.png",
+          es: "./Tratado-Tecnico-Umbanda/assets/capa_estatica_pt.png"
+        },
+        fallback: "https://placehold.co/350x500/0f172a/fbbf24?text=TRATADO+TECNICO+UMBANDA",
+        textos: {
+          pt: {
+            cat: "Teologia, Liturgia & Fundamentos",
+            titulo: "Tratado Técnico da Umbanda",
+            desc: "Sistematização doutrinária, fundamentos litúrgicos, ervas sagradas, pontos riscados, hierarquia espiritual e organização ritualística.",
+            btn: "Em Breve • Em Preparação"
+          },
+          en: {
+            cat: "Theology, Liturgy & Foundations",
+            titulo: "Technical Treatise on Umbanda",
+            desc: "Doctrinal systematization, liturgical foundations, sacred herbs, drawn symbols, spiritual hierarchy, and ritual organization.",
+            btn: "Coming Soon"
+          },
+          es: {
+            cat: "Teología, Liturgia y Fundamentos",
+            titulo: "Tratado Técnico de la Umbanda",
+            desc: "Sistematización doctrinaria, fundamentos litúrgicos, hierbas sagradas, puntos trazados, jerarquía espiritual y organización ritual.",
+            btn: "Próximamente"
+          }
+        }
+      }
+    ];
+
+    const TEXTOS_HOME = {
+      pt: {
+        portal: "Área de Apoio",
+        heroTag: "EDITORIAL TÉCNICO, CIENTÍFICO & CULTURAL",
+        heroTitle: "Manuais de Engenharia, Agronomia, Tecnologia e Tradições",
+        heroSub: "Obras elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos técnicos e séries em áudio no Portal do Leitor.",
+        heroBtnCat: "Explorar Catálogo de Obras",
+        heroBtnPortal: "Acessar Portal do Leitor (Área de Apoio) →",
+        catTitle: "Catálogo de Publicações",
+        catDesc: "Selecione uma obra para conhecer o conteúdo programático completo e escolher sua modalidade de aquisição.",
+        badgeSoon: "Em Breve",
+        chHeading: "Modalidades de Aquisição",
+        chSub: "Escolha o formato ideal para o seu perfil de estudo ou trabalho em campo.",
+        ch1Title: "1. Amazon KDP (eBook ou Impresso)",
+        ch1Desc: "Ideal para leitura no Kindle ou aquisição da edição física impressa sob demanda com preço acessível.",
+        ch2Title: "2. Hotmart (Livro + Material Didático)",
+        ch2Desc: "Inclui o livro completo em PDF e acesso às planilhas, calculadoras e checklists técnicos liberados após 7 dias.",
+        ch3Title: "3. Site Oficial Hamally (Pacote Completo)",
+        ch3Desc: "Pagamento via Pix com liberação imediata da Apostila PDF, Capa, Material Didático e série de áudios narrados.",
+        footerAbout: "Publicações técnicas de alta precisão em engenharia agronômica, eletrônica de potência, sistemas embarcados, história e tradições.",
+        footerNavTitle: "Acesso Rápido",
+        footerCatalog: "Catálogo de Obras",
+        footerBook: "Manual da Cafeicultura Moderna",
+        footerPortal: "Portal do Leitor (Área de Apoio)",
+        footerContactTitle: "Suporte ao Leitor",
+        footerGuarantee: "Garantia legal de 7 dias • Entrega digital protegida",
+        footerEditionNote: "Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally."
+      },
+      en: {
+        portal: "Reader Portal",
+        heroTag: "TECHNICAL, SCIENTIFIC & CULTURAL PUBLISHING",
+        heroTitle: "Engineering, Agronomy, Technology & Traditions Manuals",
+        heroSub: "Publications crafted with methodological rigor, paired with calculation spreadsheets, technical protocols, and narrated series in the Reader Portal.",
+        heroBtnCat: "Explore Book Catalog",
+        heroBtnPortal: "Open Reader Portal (Support Area) →",
+        catTitle: "Publication Catalog",
+        catDesc: "Select a title to review the complete syllabus and choose your preferred edition.",
+        badgeSoon: "Coming Soon",
+        chHeading: "Available Editions",
+        chSub: "Choose the format that best fits your study or field workflow.",
+        ch1Title: "1. Amazon KDP (Kindle eBook or Paperback)",
+        ch1Desc: "Ideal for Kindle reading or print-on-demand paperback at an accessible price point.",
+        ch2Title: "2. Hotmart (PDF Book + Technical Toolkit)",
+        ch2Desc: "Includes the full PDF book plus spreadsheets, calculators, and checklists unlocked after 7 days.",
+        ch3Title: "3. Hamally Official Store (Complete Bundle)",
+        ch3Desc: "Direct Pix checkout with instant access to the PDF book, cover, technical toolkit, and narrated audio series.",
+        footerAbout: "High-precision publications in agronomic engineering, power electronics, embedded systems, history, and traditions.",
+        footerNavTitle: "Quick Links",
+        footerCatalog: "Book Catalog",
+        footerBook: "Modern Coffee Cultivation Manual",
+        footerPortal: "Reader Portal (Support Area)",
+        footerContactTitle: "Reader Support",
+        footerGuarantee: "7-day guarantee • Protected digital delivery",
+        footerEditionNote: "Editions available via Amazon KDP, Hotmart, and Hamally Official Store."
+      },
+      es: {
+        portal: "Área de Apoyo",
+        heroTag: "EDITORIAL TÉCNICA, CIENTÍFICA Y CULTURAL",
+        heroTitle: "Manuales de Ingeniería, Agronomía, Tecnología y Tradiciones",
+        heroSub: "Obras elaboradas con rigor metodológico, acompañadas de hojas de cálculo, protocolos técnicos y series de audio en el Portal del Lector.",
+        heroBtnCat: "Explorar Catálogo de Obras",
+        heroBtnPortal: "Acceder al Portal del Lector (Área de Apoyo) →",
+        catTitle: "Catálogo de Publicaciones",
+        catDesc: "Seleccione una obra para conocer el contenido programático completo y elegir su modalidad de compra.",
+        badgeSoon: "Próximamente",
+        chHeading: "Modalidades de Adquisición",
+        chSub: "Elija el formato ideal para su perfil de estudio o trabajo de campo.",
+        ch1Title: "1. Amazon KDP (eBook o Impreso)",
+        ch1Desc: "Ideal para lectura en Kindle o adquisición de la edición física impresa bajo demanda a precio accesible.",
+        ch2Title: "2. Hotmart (Libro + Material Didáctico)",
+        ch2Desc: "Incluye el libro completo en PDF y acceso a hojas de cálculo y listas técnicas liberadas tras 7 días.",
+        ch3Title: "3. Sitio Oficial Hamally (Paquete Completo)",
+        ch3Desc: "Pago vía Pix con liberación inmediata del PDF, portada, material didáctico y serie de audios narrados.",
+        footerAbout: "Publicaciones técnicas de alta precisión en ingeniería agronómica, electrónica de potencia, sistemas embebidos, historia y tradiciones.",
+        footerNavTitle: "Acceso Rápido",
+        footerCatalog: "Catálogo de Obras",
+        footerBook: "Manual de Caficultura Moderna",
+        footerPortal: "Portal del Lector (Área de Apoyo)",
+        footerContactTitle: "Soporte al Lector",
+        footerGuarantee: "Garantía de 7 días • Entrega digital protegida",
+        footerEditionNote: "Ediciones disponibles vía Amazon KDP, Hotmart y Tienda Oficial Hamally."
+      }
+    };
+
+    function renderizarLivros(idm) {
+      const tHome = TEXTOS_HOME[idm];
+      const grid = document.getElementById("books-grid");
+      grid.innerHTML = CATALOGO_LIVROS.map(livro => {
+        const info = livro.textos[idm] || livro.textos.pt;
+        const capa = livro.capas[idm] || livro.capas.pt;
+        const pills = livro.idiomas.map(l => `<span class="pill">${l}</span>`).join("");
+        const badgeHtml = livro.publicado ? "" : `<span class="badge-soon">${tHome.badgeSoon}</span>`;
+        const acaoHtml = livro.publicado
+          ? `<a href="./${livro.pasta}/" class="btn-card">${info.btn}</a>`
+          : `<span class="btn-card disabled">${info.btn}</span>`;
+
+        return `
+          <article class="book-card ${livro.publicado ? "" : "soon"}">
+            <div class="book-thumb">
+              ${badgeHtml}
+              <img src="${capa}" alt="${info.titulo}" onerror="this.src='${livro.fallback}'" />
+            </div>
+            <div class="book-body">
+              <div>
+                <div class="book-cat">${info.cat}</div>
+                <h3 class="book-name">${info.titulo}</h3>
+                <p class="book-summary">${info.desc}</p>
+              </div>
+              <div>
+                <div class="book-langs">${pills}</div>
+                ${acaoHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function mudarIdioma(idm) {
+      const t = TEXTOS_HOME[idm];
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + idm).classList.add("active");
+
+      document.getElementById("nav-portal").textContent = t.portal;
+      document.getElementById("hero-tag").textContent = t.heroTag;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-btn-cat").textContent = t.heroBtnCat;
+      document.getElementById("hero-btn-portal").textContent = t.heroBtnPortal;
+
+      document.getElementById("cat-title").textContent = t.catTitle;
+      document.getElementById("cat-desc").textContent = t.catDesc;
+
+      renderizarLivros(idm);
+
+      document.getElementById("ch-heading").textContent = t.chHeading;
+      document.getElementById("ch-sub").textContent = t.chSub;
+      document.getElementById("ch1-title").textContent = t.ch1Title;
+      document.getElementById("ch1-desc").textContent = t.ch1Desc;
+      document.getElementById("ch2-title").textContent = t.ch2Title;
+      document.getElementById("ch2-desc").textContent = t.ch2Desc;
+      document.getElementById("ch3-title").textContent = t.ch3Title;
+      document.getElementById("ch3-desc").textContent = t.ch3Desc;
+
+      document.getElementById("footer-about").textContent = t.footerAbout;
+      document.getElementById("footer-nav-title").textContent = t.footerNavTitle;
+      document.getElementById("footer-link-catalog").textContent = t.footerCatalog;
+      document.getElementById("footer-link-book").textContent = t.footerBook;
+      document.getElementById("footer-link-portal").textContent = t.footerPortal;
+      document.getElementById("footer-contact-title").textContent = t.footerContactTitle;
+      document.getElementById("footer-guarantee").textContent = t.footerGuarantee;
+      document.getElementById("footer-edition-note").textContent = t.footerEditionNote;
+    }
+
+    mudarIdioma("pt");
+  </script>
+</body>
+</html>
