@@ -521,7 +521,38 @@
       <span id="footer-edition-note">Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally.</span>
     </div>
   </footer>
-
+const CATALOGO_LIVROS = [
+  {
+    slug: "manual-tecnico-da-cafeicultura-moderna",
+    publicado: true,
+    idiomas: ["Português", "English", "Español"],
+    capas: {
+      pt: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_pt.png",
+      en: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_en.png",
+      es: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_es.png"
+    },
+    textos: {
+      pt: {
+        cat: "Engenharia Agronômica & IoT",
+        titulo: "Manual Técnico da Cafeicultura Moderna",
+        desc: "Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.",
+        btn: "Ver Obra e Opções de Compra →"
+      },
+      en: {
+        cat: "Agronomic Engineering & IoT",
+        titulo: "Technical Manual of Modern Coffee Cultivation",
+        desc: "Physiology of Arabica, Conilon, and Robusta, clonal propagation, lunar synchronization, drip irrigation, IoT automation, post-harvest, and SCA/CQI grading.",
+        btn: "View Book & Purchase Options →"
+      },
+      es: {
+        cat: "Ingeniería Agronómica e IoT",
+        titulo: "Manual Técnico de la Caficultura Moderna",
+        desc: "Fisiología de Arábica, Conilon y Robusta, propagación clonal, sincronización lunar, riego localizado, automatización IoT, poscosecha y análisis sensorial SCA/CQI.",
+        btn: "Ver Obra y Opciones de Compra →"
+      }
+    }
+  },
+  ];
   <script>
     const TEXTOS_HOME = {
       pt: {
