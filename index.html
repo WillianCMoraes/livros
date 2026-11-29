@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Manual Técnico da Cafeicultura Moderna — Hamally Editora</title>
-  <meta name="description" content="Guia técnico completo sobre cafeicultura Arábica, Conilon e Robusta, nutrição de precisão, sincronização lunar e telemetria IoT." />
+  <title>Hamally Editora — Publicações Técnicas e Científicas</title>
+  <meta name="description" content="Catálogo oficial da Hamally Editora. Obras técnicas em engenharia agronômica, automação IoT, hardware e tecnologia aplicada." />
   <style>
     :root {
       --bg: #0b1120;
@@ -49,7 +49,7 @@
       font-weight: 800;
       letter-spacing: 1.5px;
       color: var(--gold);
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       text-decoration: none;
     }
     .nav-actions {
@@ -86,38 +86,11 @@
     .btn-portal:hover {
       background: rgba(56, 189, 248, 0.12);
     }
-    .container {
+    .hero-home {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-    @media (max-width: 840px) {
-      .hero { grid-template-columns: 1fr; }
-      .cover-box { max-width: 290px; margin: 0 auto; }
-    }
-    .cover-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
+      padding: 3.5rem 1.5rem 2.5rem;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
-    }
-    .cover-box img {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-    }
-    .cover-meta {
-      margin-top: 0.85rem;
-      font-size: 0.8rem;
-      color: var(--muted);
     }
     .tag {
       display: inline-block;
@@ -126,161 +99,262 @@
       color: var(--gold);
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.25rem 0.7rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.6px;
     }
     h1 {
-      font-size: 2rem;
+      font-size: 2.35rem;
       line-height: 1.2;
-      margin: 0 0 0.75rem;
+      margin: 0 auto 1rem;
+      max-width: 780px;
       color: #fff;
     }
-    .subtitle {
-      font-size: 1.05rem;
+    .hero-sub {
+      font-size: 1.08rem;
       color: var(--muted);
-      margin: 0 0 1.5rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
     }
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
     }
-    @media (max-width: 980px) {
-      .plans-grid { grid-template-columns: 1fr; }
+    .btn-main {
+      background: var(--gold-dark);
+      color: var(--surface-alt);
+      padding: 0.85rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
     }
-    .plan-card {
+    .btn-main:hover { background: var(--gold); }
+    .btn-sec {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      color: var(--text);
+      padding: 0.85rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-sec:hover { border-color: var(--blue); color: var(--blue); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin: 0 0 0.35rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 1.75rem;
+    }
+    /* Vitrine de Livros */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 920px) {
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .books-grid { grid-template-columns: 1fr; }
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .book-card.soon {
+      opacity: 0.78;
+    }
+    .book-thumb {
+      background: var(--surface-alt);
+      padding: 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .book-thumb img {
+      width: 175px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+    .book-body {
       padding: 1.35rem;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .plan-card.featured {
-      border: 2px solid var(--green);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface));
-    }
-    .plan-badge {
+    .book-cat {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
+      color: var(--blue);
       margin-bottom: 0.4rem;
     }
-    .plan-title {
-      font-size: 1.08rem;
+    .book-name {
+      font-size: 1.12rem;
       font-weight: 700;
-      margin: 0 0 0.35rem;
-    }
-    .plan-price {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin: 0.5rem 0;
       color: #fff;
+      margin: 0 0 0.55rem;
+      line-height: 1.3;
     }
-    .plan-list {
-      list-style: none;
-      padding: 0;
-      margin: 0.75rem 0 1.25rem;
-      font-size: 0.85rem;
+    .book-summary {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+    .book-langs {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       color: #cbd5e1;
     }
-    .plan-list li {
-      margin-bottom: 0.45rem;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-    .plan-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--green);
-      font-weight: 700;
-    }
-    .plan-list li.no::before {
-      content: "—";
-      color: var(--muted);
-    }
-    .plan-list li.no {
-      color: var(--muted);
-    }
-    .btn {
+    .btn-card {
       display: block;
       width: 100%;
       text-align: center;
-      padding: 0.82rem 1rem;
+      padding: 0.8rem 1rem;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      margin-top: 0.5rem;
-    }
-    .btn-kdp-ebook {
-      background: var(--gold-dark);
-      color: var(--surface-alt);
-    }
-    .btn-kdp-ebook:hover { background: var(--gold); }
-    .btn-kdp-print {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-    .btn-kdp-print:hover { background: rgba(251, 191, 36, 0.12); }
-    .btn-hotmart {
-      background: var(--orange);
-      color: #fff;
-    }
-    .btn-hotmart:hover { filter: brightness(1.08); }
-    .btn-pix {
       background: var(--green);
       color: var(--surface-alt);
     }
-    .btn-pix:hover { filter: brightness(1.08); }
-    .support-bar {
-      margin-top: 2.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .btn-card:hover { filter: brightness(1.08); }
+    .btn-card.disabled {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      pointer-events: none;
     }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 999;
-    }
-    .modal-box {
+
+    /* Como funciona os 3 canais */
+    .channels-box {
+      margin-top: 3.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      max-width: 420px;
-      width: 100%;
-      padding: 1.75rem;
-      text-align: center;
+      padding: 2rem;
     }
-    .modal-box input, .modal-box textarea {
-      width: 100%;
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 820px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+    .ch-item {
       background: var(--surface-alt);
-      color: #fff;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-top: 0.65rem;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+    .ch-item h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+    }
+    .ch-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 4rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 780px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    .footer-brand {
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+    .footer-title {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 0.75rem;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
     }
   </style>
 </head>
@@ -298,278 +372,325 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="cover-box">
-        <img id="book-cover" src="./assets/capa_pt.png" alt="Capa do Livro" onerror="this.src='https://placehold.co/420x600/0f172a/fbbf24?text=HAMALLY+EDITORA'" />
-        <div class="cover-meta" id="book-specs">Formato 7" × 10" • Edição em Português</div>
-      </div>
+  <section class="hero-home">
+    <span class="tag" id="hero-tag">EDITORIAL TÉCNICO & CIENTÍFICO</span>
+    <h1 id="hero-title">Manuais de Engenharia, Agronomia e Tecnologia Aplicada</h1>
+    <p class="hero-sub" id="hero-sub">
+      Obras técnicas elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos de campo e capítulos narrados no Portal do Leitor.
+    </p>
+    <div class="hero-cta">
+      <a href="#catalogo" class="btn-main" id="hero-btn-cat">Explorar Catálogo de Obras</a>
+      <a href="https://app.hamally.store" class="btn-sec" id="hero-btn-portal">Acessar Portal do Leitor (Área de Apoio) →</a>
+    </div>
+  </section>
 
-      <div>
-        <span class="tag" id="book-tag">ENGENHARIA AGRONÔMICA & AUTOMAÇÃO</span>
-        <h1 id="book-title">Manual Técnico da Cafeicultura Moderna</h1>
-        <p class="subtitle" id="book-subtitle">
-          Manejo de alta performance para café Conilon, Arábica e Robusta, nutrição de precisão, sincronização lunar e telemetria IoT aplicada ao campo.
-        </p>
+  <main class="container" id="catalogo">
+    <h2 class="section-title" id="cat-title">Catálogo de Publicações</h2>
+    <p class="section-desc" id="cat-desc">Selecione uma obra para conhecer o conteúdo programático completo e escolher sua modalidade de aquisição.</p>
 
-        <div class="plans-grid">
-          <!-- CARD 1: AMAZON KDP -->
-          <div class="plan-card">
+    <div class="books-grid">
+      <!-- LIVRO 1: CAFEICULTURA (PUBLICADO) -->
+      <article class="book-card">
+        <div>
+          <div class="book-thumb">
+            <img id="cover-cafe" src="./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_pt.png" alt="Manual Técnico da Cafeicultura Moderna" onerror="this.src='https://placehold.co/350x500/0f172a/fbbf24?text=CAFEICULTURA+MODERNA'" />
+          </div>
+          <div class="book-body">
             <div>
-              <div class="plan-badge" style="color: var(--gold);" id="kdp-badge">Amazon KDP • Edição Econômica</div>
-              <h2 class="plan-title" id="kdp-title">Kindle ou Livro Impresso</h2>
-              <div class="plan-price" id="kdp-price">R$ 29,90</div>
-              <ul class="plan-list" id="kdp-features">
-                <li>Leitura imediata no Kindle / App</li>
-                <li>Opção de livro físico impresso sob demanda</li>
-                <li class="no">Sem planilhas e material didático</li>
-                <li class="no">Sem série de áudios narrados</li>
-              </ul>
+              <div class="book-cat" id="b1-cat">Engenharia Agronômica & IoT</div>
+              <h3 class="book-name" id="b1-title">Manual Técnico da Cafeicultura Moderna</h3>
+              <p class="book-summary" id="b1-desc">
+                Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.
+              </p>
             </div>
             <div>
-              <a id="link-kdp-ebook" href="#" target="_blank" rel="noopener" class="btn btn-kdp-ebook">Comprar eBook na Amazon KDP</a>
-              <a id="link-kdp-print" href="#" target="_blank" rel="noopener" class="btn btn-kdp-print">Comprar Livro Impresso (KDP)</a>
+              <div class="book-langs">
+                <span class="pill">Português</span>
+                <span class="pill">English</span>
+                <span class="pill">Español</span>
+              </div>
+              <a href="./manual-tecnico-da-cafeicultura-moderna/" class="btn-card" id="b1-btn">Ver Obra e Opções de Compra →</a>
             </div>
           </div>
+        </div>
+      </article>
 
-          <!-- CARD 2: HOTMART -->
-          <div class="plan-card">
+      <!-- LIVRO 2: O FIM DO DESCARTE DIGITAL (EM BREVE) -->
+      <article class="book-card soon">
+        <div>
+          <div class="book-thumb">
+            <img src="https://placehold.co/350x500/0f172a/38bdf8?text=O+FIM+DO+DESCARTE+DIGITAL" alt="O Fim do Descarte Digital" />
+          </div>
+          <div class="book-body">
             <div>
-              <div class="plan-badge" style="color: var(--orange);" id="hotmart-badge">Hotmart • Edição Técnica</div>
-              <h2 class="plan-title" id="hotmart-title">Livro PDF + Material Didático</h2>
-              <div class="plan-price" id="hotmart-price">R$ 39,90</div>
-              <ul class="plan-list" id="hotmart-features">
-                <li>Livro completo em PDF (alta resolução)</li>
-                <li>Planilhas, calculadoras e checklists técnicos</li>
-                <li>Material didático liberado após 7 dias</li>
-                <li class="no">Sem série de áudios narrados</li>
-              </ul>
+              <div class="book-cat" id="b2-cat">Hardware & Sistemas Embarcados</div>
+              <h3 class="book-name" id="b2-title">O Fim do Descarte Digital</h3>
+              <p class="book-summary" id="b2-desc">
+                Engenharia reversa, reaproveitamento de módulos eletrônicos, sensores industriais e arquitetura de hardware sustentável de baixo custo.
+              </p>
             </div>
             <div>
-              <a id="link-hotmart" href="#" target="_blank" rel="noopener" class="btn btn-hotmart">Comprar na Hotmart</a>
+              <div class="book-langs">
+                <span class="pill">Português</span>
+              </div>
+              <span class="btn-card disabled" id="b2-btn">Em Preparação Editorial</span>
             </div>
           </div>
+        </div>
+      </article>
 
-          <!-- CARD 3: SITE OFICIAL PIX -->
-          <div class="plan-card featured">
+      <!-- LIVRO 3: PRÓXIMO LANÇAMENTO -->
+      <article class="book-card soon">
+        <div>
+          <div class="book-thumb">
+            <img src="https://placehold.co/350x500/0f172a/94a3b8?text=HAMALLY+EDITORA" alt="Próximo Lançamento" />
+          </div>
+          <div class="book-body">
             <div>
-              <div class="plan-badge" style="color: var(--green);" id="site-badge">Site Oficial • Pacote Completo</div>
-              <h2 class="plan-title" id="site-title">Livro + Kit Didático + Áudios</h2>
-              <div class="plan-price" id="site-price">R$ 49,90</div>
-              <ul class="plan-list" id="site-features">
-                <li>Download imediato da Apostila e Capa PDF</li>
-                <li>Download imediato de todo o Material Didático</li>
-                <li>Acesso à série de áudios narrados (1/dia)</li>
-                <li>Liberação direta no Portal do Leitor</li>
-              </ul>
+              <div class="book-cat" id="b3-cat">Série Técnica Hamally</div>
+              <h3 class="book-name" id="b3-title">Novos Títulos em Produção</h3>
+              <p class="book-summary" id="b3-desc">
+                Novos manuais técnicos com calculadoras agronômicas, esquemas elétricos e séries em áudio em fase final de revisão.
+              </p>
             </div>
             <div>
-              <button onclick="abrirPix()" class="btn btn-pix" id="btn-comprar-pix">Comprar no Site (Pix)</button>
+              <div class="book-langs">
+                <span class="pill">PT</span>
+                <span class="pill">EN</span>
+                <span class="pill">ES</span>
+              </div>
+              <span class="btn-card disabled" id="b3-btn">Lançamento em Breve</span>
             </div>
           </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- MODALIDADES DE AQUISIÇÃO -->
+    <section class="channels-box">
+      <h2 class="section-title" id="ch-heading">Modalidades de Aquisição</h2>
+      <p class="section-desc" style="margin-bottom: 0;" id="ch-sub">Escolha o formato ideal para o seu perfil de estudo ou trabalho em campo.</p>
+
+      <div class="channels-grid">
+        <div class="ch-item">
+          <h3 style="color: var(--gold);" id="ch1-title">1. Amazon KDP (eBook ou Impresso)</h3>
+          <p id="ch1-desc">Ideal para leitura no Kindle ou aquisição da edição física impressa sob demanda com preço acessível.</p>
+        </div>
+        <div class="ch-item">
+          <h3 style="color: var(--orange);" id="ch2-title">2. Hotmart (Livro + Material Didático)</h3>
+          <p id="ch2-desc">Inclui o livro completo em PDF e acesso às planilhas, calculadoras e checklists técnicos liberados após 7 dias.</p>
+        </div>
+        <div class="ch-item">
+          <h3 style="color: var(--green);" id="ch3-title">3. Site Oficial Hamally (Pacote Completo)</h3>
+          <p id="ch3-desc">Pagamento via Pix com liberação imediata da Apostila PDF, Capa, Material Didático e série de áudios narrados.</p>
         </div>
       </div>
     </section>
-
-    <div class="support-bar">
-      <div>
-        <strong style="color: var(--gold);" id="support-title">Já adquiriu sua edição na Hotmart ou no Site Oficial?</strong>
-        <div style="font-size: 0.88rem; color: var(--muted);" id="support-desc">
-          Insira o código da sua compra no Portal do Leitor para baixar seus arquivos ou ouvir os capítulos narrados.
-        </div>
-      </div>
-      <a href="https://app.hamally.store" class="btn btn-portal" style="width: auto; margin: 0;" id="support-btn">
-        Acessar Área de Apoio →
-      </a>
-    </div>
   </main>
 
-  <!-- MODAL PIX PROPRIO -->
-  <div id="modal-pix" class="modal-backdrop">
-    <div class="modal-box">
-      <h3 style="color: var(--gold); margin: 0 0 0.5rem;">Pagamento Pix — Hamally Editora</h3>
-      <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 0.75rem;" id="pix-resumo"></p>
-
-      <div id="pix-etapa-1">
-        <input id="pix-email" type="email" placeholder="Digite seu e-mail para vincular o pedido" />
-        <button onclick="gerarPix()" class="btn btn-kdp-ebook" style="margin-top: 0.85rem;">Gerar QR Code Pix</button>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">HAMALLY EDITORA</span>
+        <p id="footer-about" style="margin: 0; max-width: 420px;">
+          Publicações técnicas de alta precisão em engenharia agronômica, automação IoT, hardware e tecnologia aplicada.
+        </p>
       </div>
 
-      <div id="pix-etapa-2" style="display: none;">
-        <img id="pix-qr" alt="QR Code Pix" style="width: 210px; height: 210px; background: #fff; padding: 8px; border-radius: 8px; margin-top: 0.5rem;" />
-        <p style="font-size: 0.85rem; margin: 0.65rem 0 0.25rem;">Código do Pedido: <strong id="pix-codigo" style="color: var(--gold);"></strong></p>
-        <textarea id="pix-copia" readonly rows="3" style="font-size: 0.72rem; color: var(--muted);"></textarea>
-        <button onclick="copiarPix()" class="btn" style="background: var(--blue); color: var(--surface-alt);">Copiar Código Pix</button>
-        <p id="pix-status-msg" style="font-size: 0.85rem; color: var(--gold); margin-top: 0.85rem;">⏳ Aguardando confirmação do pagamento...</p>
+      <div>
+        <h4 class="footer-title" id="footer-nav-title">Acesso Rápido</h4>
+        <ul class="footer-links">
+          <li><a href="#catalogo" id="footer-link-catalog">Catálogo de Obras</a></li>
+          <li><a href="./manual-tecnico-da-cafeicultura-moderna/" id="footer-link-book">Manual da Cafeicultura Moderna</a></li>
+          <li><a href="https://app.hamally.store" id="footer-link-portal">Portal do Leitor (Área de Apoio)</a></li>
+        </ul>
       </div>
 
-      <button onclick="fecharPix()" style="margin-top: 0.85rem; background: transparent; border: none; color: var(--muted); cursor: pointer;">Fechar</button>
+      <div>
+        <h4 class="footer-title" id="footer-contact-title">Suporte ao Leitor</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:contato@hamally.store">contato@hamally.store</a></li>
+          <li><a href="mailto:suporte@hamally.store">suporte@hamally.store</a></li>
+          <li id="footer-guarantee">Garantia legal de 7 dias • Entrega digital protegida</li>
+        </ul>
+      </div>
     </div>
-  </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Hamally Editora • Todos os direitos reservados.</span>
+      <span id="footer-edition-note">Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally.</span>
+    </div>
+  </footer>
 
   <script>
-    const CONFIG_LIVRO = {
-      slug: "manual-tecnico-da-cafeicultura-moderna",
-      idiomas: {
-        pt: {
-          tag: "ENGENHARIA AGRONÔMICA & AUTOMAÇÃO",
-          titulo: "Manual Técnico da Cafeicultura Moderna",
-          subtitulo: "Manejo de alta performance para café Conilon, Arábica e Robusta, nutrição de precisão, sincronização lunar e telemetria IoT aplicada ao campo.",
-          capa: "./assets/capa_pt.png",
-          specs: 'Formato 7" × 10" • Edição em Português',
-          valorPix: 49.90,
-          precoKdp: "R$ 29,90",
-          precoHotmart: "R$ 39,90",
-          precoSite: "R$ 49,90",
-          urlKdpEbook: "https://www.amazon.com.br/dp/SEU_ASIN_EBOOK_PT",
-          urlKdpPrint: "https://www.amazon.com/dp/SEU_ASIN_IMPRESSO_PT",
-          urlHotmart: "https://pay.hotmart.com/SEU_LINK_HOTMART_PT",
-          btnKdpEbook: "Comprar eBook na Amazon KDP",
-          btnKdpPrint: "Comprar Livro Impresso (KDP)",
-          btnHotmart: "Comprar na Hotmart",
-          btnSite: "Comprar no Site (Pix)",
-          portal: "Área de Apoio",
-          supportTitle: "Já adquiriu sua edição na Hotmart ou no Site Oficial?",
-          supportDesc: "Insira o código da sua compra no Portal do Leitor para baixar seus arquivos ou ouvir os capítulos narrados.",
-          supportBtn: "Acessar Área de Apoio →"
-        },
-        en: {
-          tag: "AGRONOMIC ENGINEERING & IOT AUTOMATION",
-          titulo: "Technical Manual of Modern Coffee Cultivation",
-          subtitulo: "High-performance management for Conilon, Arabica, and Robusta coffee, precision nutrition, lunar synchronization, and field IoT telemetry.",
-          capa: "./assets/capa_en.png",
-          specs: '7" × 10" Format • English Edition',
-          valorPix: 49.90,
-          precoKdp: "$ 9.90",
-          precoHotmart: "$ 14.90",
-          precoSite: "R$ 49,90 (Pix)",
-          urlKdpEbook: "https://www.amazon.com/dp/SEU_ASIN_EBOOK_EN",
-          urlKdpPrint: "https://www.amazon.com/dp/SEU_ASIN_IMPRESSO_EN",
-          urlHotmart: "https://pay.hotmart.com/SEU_LINK_HOTMART_EN",
-          btnKdpEbook: "Buy Kindle eBook on Amazon KDP",
-          btnKdpPrint: "Buy Paperback Edition (KDP)",
-          btnHotmart: "Buy on Hotmart",
-          btnSite: "Buy Direct (Pix)",
-          portal: "Reader Portal",
-          supportTitle: "Already purchased on Hotmart or our Official Store?",
-          supportDesc: "Enter your purchase code in the Reader Portal to download your files or listen to the narrated chapters.",
-          supportBtn: "Open Reader Portal →"
-        },
-        es: {
-          tag: "INGENIERÍA AGRONÓMICA Y AUTOMATIZACIÓN",
-          titulo: "Manual Técnico de la Caficultura Moderna",
-          subtitulo: "Manejo de alto rendimiento para café Conilon, Arábica y Robusta, nutrición de precisión, sincronización lunar y telemetría IoT en campo.",
-          capa: "./assets/capa_es.png",
-          specs: 'Formato 7" × 10" • Edición en Español',
-          valorPix: 49.90,
-          precoKdp: "$ 9.90",
-          precoHotmart: "$ 14.90",
-          precoSite: "R$ 49,90 (Pix)",
-          urlKdpEbook: "https://www.amazon.com/dp/SEU_ASIN_EBOOK_ES",
-          urlKdpPrint: "https://www.amazon.com/dp/SEU_ASIN_IMPRESSO_ES",
-          urlHotmart: "https://pay.hotmart.com/SEU_LINK_HOTMART_ES",
-          btnKdpEbook: "Comprar eBook en Amazon KDP",
-          btnKdpPrint: "Comprar Libro Impreso (KDP)",
-          btnHotmart: "Comprar en Hotmart",
-          btnSite: "Comprar en el Sitio (Pix)",
-          portal: "Área de Apoyo",
-          supportTitle: "¿Ya adquirió su edición en Hotmart o en el Sitio Oficial?",
-          supportDesc: "Ingrese el código de su compra en el Portal del Lector para descargar sus archivos o escuchar los capítulos narrados.",
-          supportBtn: "Acceder al Área de Apoyo →"
-        }
+    const TEXTOS_HOME = {
+      pt: {
+        portal: "Área de Apoio",
+        heroTag: "EDITORIAL TÉCNICO & CIENTÍFICO",
+        heroTitle: "Manuais de Engenharia, Agronomia e Tecnologia Aplicada",
+        heroSub: "Obras técnicas elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos de campo e capítulos narrados no Portal do Leitor.",
+        heroBtnCat: "Explorar Catálogo de Obras",
+        heroBtnPortal: "Acessar Portal do Leitor (Área de Apoio) →",
+        catTitle: "Catálogo de Publicações",
+        catDesc: "Selecione uma obra para conhecer o conteúdo programático completo e escolher sua modalidade de aquisição.",
+        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_pt.png",
+        b1Cat: "Engenharia Agronômica & IoT",
+        b1Title: "Manual Técnico da Cafeicultura Moderna",
+        b1Desc: "Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.",
+        b1Btn: "Ver Obra e Opções de Compra →",
+        b2Cat: "Hardware & Sistemas Embarcados",
+        b2Title: "O Fim do Descarte Digital",
+        b2Desc: "Engenharia reversa, reaproveitamento de módulos eletrônicos, sensores industriais e arquitetura de hardware sustentável de baixo custo.",
+        b2Btn: "Em Preparação Editorial",
+        b3Cat: "Série Técnica Hamally",
+        b3Title: "Novos Títulos em Produção",
+        b3Desc: "Novos manuais técnicos com calculadoras agronômicas, esquemas elétricos e séries em áudio em fase final de revisão.",
+        b3Btn: "Lançamento em Breve",
+        chHeading: "Modalidades de Aquisição",
+        chSub: "Escolha o formato ideal para o seu perfil de estudo ou trabalho em campo.",
+        ch1Title: "1. Amazon KDP (eBook ou Impresso)",
+        ch1Desc: "Ideal para leitura no Kindle ou aquisição da edição física impressa sob demanda com preço acessível.",
+        ch2Title: "2. Hotmart (Livro + Material Didático)",
+        ch2Desc: "Inclui o livro completo em PDF e acesso às planilhas, calculadoras e checklists técnicos liberados após 7 dias.",
+        ch3Title: "3. Site Oficial Hamally (Pacote Completo)",
+        ch3Desc: "Pagamento via Pix com liberação imediata da Apostila PDF, Capa, Material Didático e série de áudios narrados.",
+        footerAbout: "Publicações técnicas de alta precisão em engenharia agronômica, automação IoT, hardware e tecnologia aplicada.",
+        footerNavTitle: "Acesso Rápido",
+        footerCatalog: "Catálogo de Obras",
+        footerBook: "Manual da Cafeicultura Moderna",
+        footerPortal: "Portal do Leitor (Área de Apoio)",
+        footerContactTitle: "Suporte ao Leitor",
+        footerGuarantee: "Garantia legal de 7 dias • Entrega digital protegida",
+        footerEditionNote: "Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally."
+      },
+      en: {
+        portal: "Reader Portal",
+        heroTag: "TECHNICAL & SCIENTIFIC PUBLISHING",
+        heroTitle: "Engineering, Agronomy, and Applied Technology Manuals",
+        heroSub: "Technical publications crafted with methodological rigor, paired with calculation spreadsheets, field protocols, and narrated chapters in the Reader Portal.",
+        heroBtnCat: "Explore Book Catalog",
+        heroBtnPortal: "Open Reader Portal (Support Area) →",
+        catTitle: "Publication Catalog",
+        catDesc: "Select a title to review the complete syllabus and choose your preferred edition.",
+        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_en.png",
+        b1Cat: "Agronomic Engineering & IoT",
+        b1Title: "Technical Manual of Modern Coffee Cultivation",
+        b1Desc: "Physiology of Arabica, Conilon, and Robusta, clonal propagation, lunar synchronization, drip irrigation, IoT automation, post-harvest, and SCA/CQI grading.",
+        b1Btn: "View Book & Purchase Options →",
+        b2Cat: "Hardware & Embedded Systems",
+        b2Title: "The End of Digital Waste",
+        b2Desc: "Reverse engineering, electronic module repurposing, industrial sensors, and sustainable low-cost hardware architecture.",
+        b2Btn: "In Editorial Preparation",
+        b3Cat: "Hamally Technical Series",
+        b3Title: "Upcoming Titles in Production",
+        b3Desc: "New technical manuals featuring agronomic calculators, wiring schematics, and audio series in final review.",
+        b3Btn: "Coming Soon",
+        chHeading: "Available Editions",
+        chSub: "Choose the format that best fits your study or field workflow.",
+        ch1Title: "1. Amazon KDP (Kindle eBook or Paperback)",
+        ch1Desc: "Ideal for Kindle reading or print-on-demand paperback at an accessible price point.",
+        ch2Title: "2. Hotmart (PDF Book + Technical Toolkit)",
+        ch2Desc: "Includes the full PDF book plus spreadsheets, calculators, and checklists unlocked after 7 days.",
+        ch3Title: "3. Hamally Official Store (Complete Bundle)",
+        ch3Desc: "Direct Pix checkout with instant access to the PDF book, cover, technical toolkit, and narrated audio series.",
+        footerAbout: "High-precision technical publications in agronomic engineering, IoT automation, hardware, and applied technology.",
+        footerNavTitle: "Quick Links",
+        footerCatalog: "Book Catalog",
+        footerBook: "Modern Coffee Cultivation Manual",
+        footerPortal: "Reader Portal (Support Area)",
+        footerContactTitle: "Reader Support",
+        footerGuarantee: "7-day guarantee • Protected digital delivery",
+        footerEditionNote: "Editions available via Amazon KDP, Hotmart, and Hamally Official Store."
+      },
+      es: {
+        portal: "Área de Apoyo",
+        heroTag: "EDITORIAL TÉCNICA Y CIENTÍFICA",
+        heroTitle: "Manuales de Ingeniería, Agronomía y Tecnología Aplicada",
+        heroSub: "Obras técnicas elaboradas con rigor metodológico, acompañadas de hojas de cálculo, protocolos de campo y capítulos narrados en el Portal del Lector.",
+        heroBtnCat: "Explorar Catálogo de Obras",
+        heroBtnPortal: "Acceder al Portal del Lector (Área de Apoyo) →",
+        catTitle: "Catálogo de Publicaciones",
+        catDesc: "Seleccione una obra para conocer el contenido programático completo y elegir su modalidad de compra.",
+        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_es.png",
+        b1Cat: "Ingeniería Agronómica e IoT",
+        b1Title: "Manual Técnico de la Caficultura Moderna",
+        b1Desc: "Fisiología de Arábica, Conilon y Robusta, propagación clonal, sincronización lunar, riego localizado, automatización IoT, poscosecha y análisis sensorial SCA/CQI.",
+        b1Btn: "Ver Obra y Opciones de Compra →",
+        b2Cat: "Hardware y Sistemas Embebidos",
+        b2Title: "El Fin del Descarte Digital",
+        b2Desc: "Ingeniería inversa, reutilización de módulos electrónicos, sensores industriales y arquitectura de hardware sostenible.",
+        b2Btn: "En Preparación Editorial",
+        b3Cat: "Serie Técnica Hamally",
+        b3Title: "Nuevos Títulos en Producción",
+        b3Desc: "Nuevos manuales técnicos con calculadoras agronómicas, esquemas eléctricos y series de audio en revisión final.",
+        b3Btn: "Próximo Lanzamiento",
+        chHeading: "Modalidades de Adquisición",
+        chSub: "Elija el formato ideal para su perfil de estudio o trabajo de campo.",
+        ch1Title: "1. Amazon KDP (eBook o Impreso)",
+        ch1Desc: "Ideal para lectura en Kindle o adquisición de la edición física impresa bajo demanda a precio accesible.",
+        ch2Title: "2. Hotmart (Libro + Material Didáctico)",
+        ch2Desc: "Incluye el libro completo en PDF y acceso a hojas de cálculo y listas técnicas liberadas tras 7 días.",
+        ch3Title: "3. Sitio Oficial Hamally (Paquete Completo)",
+        ch3Desc: "Pago vía Pix con liberación inmediata del PDF, portada, material didáctico y serie de audios narrados.",
+        footerAbout: "Publicaciones técnicas de alta precisión en ingeniería agronómica, automatización IoT, hardware y tecnología aplicada.",
+        footerNavTitle: "Acceso Rápido",
+        footerCatalog: "Catálogo de Obras",
+        footerBook: "Manual de Caficultura Moderna",
+        footerPortal: "Portal del Lector (Área de Apoyo)",
+        footerContactTitle: "Soporte al Lector",
+        footerGuarantee: "Garantía de 7 días • Entrega digital protegida",
+        footerEditionNote: "Ediciones disponibles vía Amazon KDP, Hotmart y Tienda Oficial Hamally."
       }
     };
 
-    let idiomaAtual = "pt";
-    let timerStatus = null;
-
     function mudarIdioma(idm) {
-      idiomaAtual = idm;
-      const d = CONFIG_LIVRO.idiomas[idm];
+      const t = TEXTOS_HOME[idm];
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("btn-" + idm).classList.add("active");
 
-      document.getElementById("book-tag").textContent = d.tag;
-      document.getElementById("book-title").textContent = d.titulo;
-      document.getElementById("book-subtitle").textContent = d.subtitulo;
-      document.getElementById("book-cover").src = d.capa;
-      document.getElementById("book-specs").textContent = d.specs;
+      document.getElementById("nav-portal").textContent = t.portal;
+      document.getElementById("hero-tag").textContent = t.heroTag;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-btn-cat").textContent = t.heroBtnCat;
+      document.getElementById("hero-btn-portal").textContent = t.heroBtnPortal;
 
-      document.getElementById("kdp-price").textContent = d.precoKdp;
-      document.getElementById("hotmart-price").textContent = d.precoHotmart;
-      document.getElementById("site-price").textContent = d.precoSite;
+      document.getElementById("cat-title").textContent = t.catTitle;
+      document.getElementById("cat-desc").textContent = t.catDesc;
+      document.getElementById("cover-cafe").src = t.coverCafe;
 
-      document.getElementById("link-kdp-ebook").href = d.urlKdpEbook;
-      document.getElementById("link-kdp-ebook").textContent = d.btnKdpEbook;
-      document.getElementById("link-kdp-print").href = d.urlKdpPrint;
-      document.getElementById("link-kdp-print").textContent = d.btnKdpPrint;
+      document.getElementById("b1-cat").textContent = t.b1Cat;
+      document.getElementById("b1-title").textContent = t.b1Title;
+      document.getElementById("b1-desc").textContent = t.b1Desc;
+      document.getElementById("b1-btn").textContent = t.b1Btn;
 
-      document.getElementById("link-hotmart").href = d.urlHotmart;
-      document.getElementById("link-hotmart").textContent = d.btnHotmart;
-      document.getElementById("btn-comprar-pix").textContent = d.btnSite;
-      document.getElementById("nav-portal").textContent = d.portal;
+      document.getElementById("b2-cat").textContent = t.b2Cat;
+      document.getElementById("b2-title").textContent = t.b2Title;
+      document.getElementById("b2-desc").textContent = t.b2Desc;
+      document.getElementById("b2-btn").textContent = t.b2Btn;
 
-      document.getElementById("support-title").textContent = d.supportTitle;
-      document.getElementById("support-desc").textContent = d.supportDesc;
-      document.getElementById("support-btn").textContent = d.supportBtn;
-    }
+      document.getElementById("b3-cat").textContent = t.b3Cat;
+      document.getElementById("b3-title").textContent = t.b3Title;
+      document.getElementById("b3-desc").textContent = t.b3Desc;
+      document.getElementById("b3-btn").textContent = t.b3Btn;
 
-    function abrirPix() {
-      const d = CONFIG_LIVRO.idiomas[idiomaAtual];
-      document.getElementById("pix-resumo").textContent = d.titulo + " (" + idiomaAtual.toUpperCase() + ") — R$ " + d.valorPix.toFixed(2);
-      document.getElementById("pix-etapa-1").style.display = "block";
-      document.getElementById("pix-etapa-2").style.display = "none";
-      document.getElementById("modal-pix").style.display = "flex";
-    }
+      document.getElementById("ch-heading").textContent = t.chHeading;
+      document.getElementById("ch-sub").textContent = t.chSub;
+      document.getElementById("ch1-title").textContent = t.ch1Title;
+      document.getElementById("ch1-desc").textContent = t.ch1Desc;
+      document.getElementById("ch2-title").textContent = t.ch2Title;
+      document.getElementById("ch2-desc").textContent = t.ch2Desc;
+      document.getElementById("ch3-title").textContent = t.ch3Title;
+      document.getElementById("ch3-desc").textContent = t.ch3Desc;
 
-    function fecharPix() {
-      document.getElementById("modal-pix").style.display = "none";
-      if (timerStatus) clearInterval(timerStatus);
-    }
-
-    function copiarPix() {
-      const txt = document.getElementById("pix-copia").value;
-      navigator.clipboard.writeText(txt);
-      alert("Código Pix Copia e Cola copiado!");
-    }
-
-    async function gerarPix() {
-      const d = CONFIG_LIVRO.idiomas[idiomaAtual];
-      const email = document.getElementById("pix-email").value;
-      const r = await fetch("https://app.hamally.store/api/pix/criar", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          livro: CONFIG_LIVRO.slug,
-          idioma: idiomaAtual,
-          valor: d.valorPix,
-          email
-        })
-      });
-      const res = await r.json();
-      if (!res.ok) {
-        alert(res.erro || "Erro ao gerar Pix.");
-        return;
-      }
-
-      document.getElementById("pix-etapa-1").style.display = "none";
-      document.getElementById("pix-etapa-2").style.display = "block";
-      document.getElementById("pix-qr").src = res.qr_image_url;
-      document.getElementById("pix-codigo").textContent = res.codigo;
-      document.getElementById("pix-copia").value = res.pix_copia_cola;
-
-      if (timerStatus) clearInterval(timerStatus);
-      timerStatus = setInterval(async () => {
-        const st = await fetch("https://app.hamally.store/api/pix/status?codigo=" + encodeURIComponent(res.codigo));
-        const stData = await st.json();
-        if (stData.pago) {
-          clearInterval(timerStatus);
-          document.getElementById("pix-status-msg").innerHTML =
-            '✅ <strong>Pagamento Confirmado!</strong><br>' +
-            '<a href="https://app.hamally.store/?codigo=' + encodeURIComponent(res.codigo) + '" ' +
-            'class="btn btn-pix" style="margin-top:0.65rem">Acessar Apostila, Material e Áudios Agora</a>';
-        }
-      }, 5000);
+      document.getElementById("footer-about").textContent = t.footerAbout;
+      document.getElementById("footer-nav-title").textContent = t.footerNavTitle;
+      document.getElementById("footer-link-catalog").textContent = t.footerCatalog;
+      document.getElementById("footer-link-book").textContent = t.footerBook;
+      document.getElementById("footer-link-portal").textContent = t.footerPortal;
+      document.getElementById("footer-contact-title").textContent = t.footerContactTitle;
+      document.getElementById("footer-guarantee").textContent = t.footerGuarantee;
+      document.getElementById("footer-edition-note").textContent = t.footerEditionNote;
     }
 
     mudarIdioma("pt");
