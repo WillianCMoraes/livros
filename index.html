@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hamally Editora — Publicações Técnicas e Científicas</title>
-  <meta name="description" content="Catálogo oficial da Hamally Editora. Obras técnicas em engenharia agronômica, automação IoT, hardware e tecnologia aplicada." />
+  <title>Hamally Editora — Publicações Técnicas, Científicas e Culturais</title>
+  <meta name="description" content="Catálogo oficial da Hamally Editora. Obras técnicas em engenharia agronômica, eletrônica de potência GaN, sistemas embarcados, história e tradições." />
   <style>
     :root {
       --bg: #0b1120;
@@ -187,13 +187,15 @@
       border-color: var(--gold);
     }
     .book-card.soon {
-      opacity: 0.78;
+      opacity: 0.82;
+      border-style: dashed;
     }
     .book-thumb {
       background: var(--surface-alt);
       padding: 1.25rem;
       text-align: center;
       border-bottom: 1px solid var(--border);
+      position: relative;
     }
     .book-thumb img {
       width: 175px;
@@ -201,6 +203,19 @@
       object-fit: cover;
       border-radius: 8px;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+    .badge-soon {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
     }
     .book-body {
       padding: 1.35rem;
@@ -232,6 +247,7 @@
     .book-langs {
       display: flex;
       gap: 0.35rem;
+      flex-wrap: wrap;
       margin-bottom: 0.85rem;
     }
     .pill {
@@ -259,11 +275,11 @@
     .btn-card.disabled {
       background: var(--surface-alt);
       border: 1px dashed var(--border);
-      color: var(--muted);
+      color: var(--gold);
       pointer-events: none;
     }
 
-    /* Como funciona os 3 canais */
+    /* Modalidades de Aquisição */
     .channels-box {
       margin-top: 3.5rem;
       background: var(--surface);
@@ -373,10 +389,10 @@
   </header>
 
   <section class="hero-home">
-    <span class="tag" id="hero-tag">EDITORIAL TÉCNICO & CIENTÍFICO</span>
-    <h1 id="hero-title">Manuais de Engenharia, Agronomia e Tecnologia Aplicada</h1>
+    <span class="tag" id="hero-tag">EDITORIAL TÉCNICO, CIENTÍFICO & CULTURAL</span>
+    <h1 id="hero-title">Manuais de Engenharia, Agronomia, Tecnologia e Tradições</h1>
     <p class="hero-sub" id="hero-sub">
-      Obras técnicas elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos de campo e capítulos narrados no Portal do Leitor.
+      Obras elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos técnicos e séries em áudio no Portal do Leitor.
     </p>
     <div class="hero-cta">
       <a href="#catalogo" class="btn-main" id="hero-btn-cat">Explorar Catálogo de Obras</a>
@@ -388,85 +404,10 @@
     <h2 class="section-title" id="cat-title">Catálogo de Publicações</h2>
     <p class="section-desc" id="cat-desc">Selecione uma obra para conhecer o conteúdo programático completo e escolher sua modalidade de aquisição.</p>
 
-    <div class="books-grid">
-      <!-- LIVRO 1: CAFEICULTURA (PUBLICADO) -->
-      <article class="book-card">
-        <div>
-          <div class="book-thumb">
-            <img id="cover-cafe" src="./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_pt.png" alt="Manual Técnico da Cafeicultura Moderna" onerror="this.src='https://placehold.co/350x500/0f172a/fbbf24?text=CAFEICULTURA+MODERNA'" />
-          </div>
-          <div class="book-body">
-            <div>
-              <div class="book-cat" id="b1-cat">Engenharia Agronômica & IoT</div>
-              <h3 class="book-name" id="b1-title">Manual Técnico da Cafeicultura Moderna</h3>
-              <p class="book-summary" id="b1-desc">
-                Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.
-              </p>
-            </div>
-            <div>
-              <div class="book-langs">
-                <span class="pill">Português</span>
-                <span class="pill">English</span>
-                <span class="pill">Español</span>
-              </div>
-              <a href="./manual-tecnico-da-cafeicultura-moderna/" class="btn-card" id="b1-btn">Ver Obra e Opções de Compra →</a>
-            </div>
-          </div>
-        </div>
-      </article>
+    <!-- Grade renderizada dinamicamente pelo catálogo -->
+    <div class="books-grid" id="books-grid"></div>
 
-      <!-- LIVRO 2: O FIM DO DESCARTE DIGITAL (EM BREVE) -->
-      <article class="book-card soon">
-        <div>
-          <div class="book-thumb">
-            <img src="./o-fim-do-descarte-digital/assets/capa_estatica_pt.png" alt="O Fim do Descarte Digital" />
-          </div>
-          <div class="book-body">
-            <div>
-              <div class="book-cat" id="b2-cat">Hardware & Sistemas Embarcados</div>
-              <h3 class="book-name" id="b2-title">O Fim do Descarte Digital</h3>
-              <p class="book-summary" id="b2-desc">
-                Engenharia reversa, reaproveitamento de módulos eletrônicos, sensores industriais e arquitetura de hardware sustentável de baixo custo.
-              </p>
-            </div>
-            <div>
-              <div class="book-langs">
-                <span class="pill">Português</span>
-              </div>
-              <span class="btn-card disabled" id="b2-btn">Em Preparação Editorial</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- LIVRO 3: PRÓXIMO LANÇAMENTO -->
-      <article class="book-card soon">
-        <div>
-          <div class="book-thumb">
-            <img src="https://placehold.co/350x500/0f172a/94a3b8?text=HAMALLY+EDITORA" alt="Próximo Lançamento" />
-          </div>
-          <div class="book-body">
-            <div>
-              <div class="book-cat" id="b3-cat">Série Técnica Hamally</div>
-              <h3 class="book-name" id="b3-title">Novos Títulos em Produção</h3>
-              <p class="book-summary" id="b3-desc">
-                Novos manuais técnicos com calculadoras agronômicas, esquemas elétricos e séries em áudio em fase final de revisão.
-              </p>
-            </div>
-            <div>
-              <div class="book-langs">
-                <span class="pill">PT</span>
-                <span class="pill">EN</span>
-                <span class="pill">ES</span>
-              </div>
-              <span class="btn-card disabled" id="b3-btn">Lançamento em Breve</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- MODALIDADES DE AQUISIÇÃO -->
+    <!-- Modalidades de Aquisição -->
     <section class="channels-box">
       <h2 class="section-title" id="ch-heading">Modalidades de Aquisição</h2>
       <p class="section-desc" style="margin-bottom: 0;" id="ch-sub">Escolha o formato ideal para o seu perfil de estudo ou trabalho em campo.</p>
@@ -493,7 +434,7 @@
       <div>
         <span class="footer-brand">HAMALLY EDITORA</span>
         <p id="footer-about" style="margin: 0; max-width: 420px;">
-          Publicações técnicas de alta precisão em engenharia agronômica, automação IoT, hardware e tecnologia aplicada.
+          Publicações técnicas de alta precisão em engenharia agronômica, eletrônica de potência, sistemas embarcados, história e tradições.
         </p>
       </div>
 
@@ -501,7 +442,7 @@
         <h4 class="footer-title" id="footer-nav-title">Acesso Rápido</h4>
         <ul class="footer-links">
           <li><a href="#catalogo" id="footer-link-catalog">Catálogo de Obras</a></li>
-          <li><a href="./manual-tecnico-da-cafeicultura-moderna/" id="footer-link-book">Manual da Cafeicultura Moderna</a></li>
+          <li><a href="./Manual-Tecnico-da-Cafeicultura-Moderna/" id="footer-link-book">Manual da Cafeicultura Moderna</a></li>
           <li><a href="https://app.hamally.store" id="footer-link-portal">Portal do Leitor (Área de Apoio)</a></li>
         </ul>
       </div>
@@ -513,218 +454,3 @@
           <li><a href="mailto:suporte@hamally.store">suporte@hamally.store</a></li>
           <li id="footer-guarantee">Garantia legal de 7 dias • Entrega digital protegida</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Hamally Editora • Todos os direitos reservados.</span>
-      <span id="footer-edition-note">Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally.</span>
-    </div>
-  </footer>
-const CATALOGO_LIVROS = [
-  {
-    slug: "manual-tecnico-da-cafeicultura-moderna",
-    publicado: true,
-    idiomas: ["Português", "English", "Español"],
-    capas: {
-      pt: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_pt.png",
-      en: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_en.png",
-      es: "./manual-tecnico-da-cafeicultura-moderna/assets/capa_estatica_es.png"
-    },
-    textos: {
-      pt: {
-        cat: "Engenharia Agronômica & IoT",
-        titulo: "Manual Técnico da Cafeicultura Moderna",
-        desc: "Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.",
-        btn: "Ver Obra e Opções de Compra →"
-      },
-      en: {
-        cat: "Agronomic Engineering & IoT",
-        titulo: "Technical Manual of Modern Coffee Cultivation",
-        desc: "Physiology of Arabica, Conilon, and Robusta, clonal propagation, lunar synchronization, drip irrigation, IoT automation, post-harvest, and SCA/CQI grading.",
-        btn: "View Book & Purchase Options →"
-      },
-      es: {
-        cat: "Ingeniería Agronómica e IoT",
-        titulo: "Manual Técnico de la Caficultura Moderna",
-        desc: "Fisiología de Arábica, Conilon y Robusta, propagación clonal, sincronización lunar, riego localizado, automatización IoT, poscosecha y análisis sensorial SCA/CQI.",
-        btn: "Ver Obra y Opciones de Compra →"
-      }
-    }
-  },
-  ];
-  <script>
-    const TEXTOS_HOME = {
-      pt: {
-        portal: "Área de Apoio",
-        heroTag: "EDITORIAL TÉCNICO & CIENTÍFICO",
-        heroTitle: "Manuais de Engenharia, Agronomia e Tecnologia Aplicada",
-        heroSub: "Obras técnicas elaboradas com rigor metodológico, acompanhadas de planilhas de cálculo, protocolos de campo e capítulos narrados no Portal do Leitor.",
-        heroBtnCat: "Explorar Catálogo de Obras",
-        heroBtnPortal: "Acessar Portal do Leitor (Área de Apoio) →",
-        catTitle: "Catálogo de Publicações",
-        catDesc: "Selecione uma obra para conhecer o conteúdo programático completo e escolher sua modalidade de aquisição.",
-        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/capa_estatica_pt.png",
-        b1Cat: "Engenharia Agronômica & IoT",
-        b1Title: "Manual Técnico da Cafeicultura Moderna",
-        b1Desc: "Fisiologia de Arábica, Conilon e Robusta, propagação clonal, sincronização lunar, irrigação localizada, automação IoT, pós-colheita e análise sensorial SCA/CQI.",
-        b1Btn: "Ver Obra e Opções de Compra →",
-        b2Cat: "Hardware & Sistemas Embarcados",
-        b2Title: "O Fim do Descarte Digital",
-        b2Desc: "Engenharia reversa, reaproveitamento de módulos eletrônicos, sensores industriais e arquitetura de hardware sustentável de baixo custo.",
-        b2Btn: "Em Preparação Editorial",
-        b3Cat: "Série Técnica Hamally",
-        b3Title: "Novos Títulos em Produção",
-        b3Desc: "Novos manuais técnicos com calculadoras agronômicas, esquemas elétricos e séries em áudio em fase final de revisão.",
-        b3Btn: "Lançamento em Breve",
-        chHeading: "Modalidades de Aquisição",
-        chSub: "Escolha o formato ideal para o seu perfil de estudo ou trabalho em campo.",
-        ch1Title: "1. Amazon KDP (eBook ou Impresso)",
-        ch1Desc: "Ideal para leitura no Kindle ou aquisição da edição física impressa sob demanda com preço acessível.",
-        ch2Title: "2. Hotmart (Livro + Material Didático)",
-        ch2Desc: "Inclui o livro completo em PDF e acesso às planilhas, calculadoras e checklists técnicos liberados após 7 dias.",
-        ch3Title: "3. Site Oficial Hamally (Pacote Completo)",
-        ch3Desc: "Pagamento via Pix com liberação imediata da Apostila PDF, Capa, Material Didático e série de áudios narrados.",
-        footerAbout: "Publicações técnicas de alta precisão em engenharia agronômica, automação IoT, hardware e tecnologia aplicada.",
-        footerNavTitle: "Acesso Rápido",
-        footerCatalog: "Catálogo de Obras",
-        footerBook: "Manual da Cafeicultura Moderna",
-        footerPortal: "Portal do Leitor (Área de Apoio)",
-        footerContactTitle: "Suporte ao Leitor",
-        footerGuarantee: • Entrega digital protegida",
-        footerEditionNote: "Edições disponíveis via Amazon KDP, Hotmart e Loja Oficial Hamally."
-      },
-      en: {
-        portal: "Reader Portal",
-        heroTag: "TECHNICAL & SCIENTIFIC PUBLISHING",
-        heroTitle: "Engineering, Agronomy, and Applied Technology Manuals",
-        heroSub: "Technical publications crafted with methodological rigor, paired with calculation spreadsheets, field protocols, and narrated chapters in the Reader Portal.",
-        heroBtnCat: "Explore Book Catalog",
-        heroBtnPortal: "Open Reader Portal (Support Area) →",
-        catTitle: "Publication Catalog",
-        catDesc: "Select a title to review the complete syllabus and choose your preferred edition.",
-        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/capa_estatica_en.png",
-        b1Cat: "Agronomic Engineering & IoT",
-        b1Title: "Technical Manual of Modern Coffee Cultivation",
-        b1Desc: "Physiology of Arabica, Conilon, and Robusta, clonal propagation, lunar synchronization, drip irrigation, IoT automation, post-harvest, and SCA/CQI grading.",
-        b1Btn: "View Book & Purchase Options →",
-        b2Cat: "Hardware & Embedded Systems",
-        b2Title: "The End of Digital Waste",
-        b2Desc: "Reverse engineering, electronic module repurposing, industrial sensors, and sustainable low-cost hardware architecture.",
-        b2Btn: "In Editorial Preparation",
-        b3Cat: "Hamally Technical Series",
-        b3Title: "Upcoming Titles in Production",
-        b3Desc: "New technical manuals featuring agronomic calculators, wiring schematics, and audio series in final review.",
-        b3Btn: "Coming Soon",
-        chHeading: "Available Editions",
-        chSub: "Choose the format that best fits your study or field workflow.",
-        ch1Title: "1. Amazon KDP (Kindle eBook or Paperback)",
-        ch1Desc: "Ideal for Kindle reading or print-on-demand paperback at an accessible price point.",
-        ch2Title: "2. Hotmart (PDF Book + Technical Toolkit)",
-        ch2Desc: "Includes the full PDF book plus spreadsheets, calculators, and checklists unlocked after 7 days.",
-        ch3Title: "3. Hamally Official Store (Complete Bundle)",
-        ch3Desc: "Direct Pix checkout with instant access to the PDF book, cover, technical toolkit, and narrated audio series.",
-        footerAbout: "High-precision technical publications in agronomic engineering, IoT automation, hardware, and applied technology.",
-        footerNavTitle: "Quick Links",
-        footerCatalog: "Book Catalog",
-        footerBook: "Modern Coffee Cultivation Manual",
-        footerPortal: "Reader Portal (Support Area)",
-        footerContactTitle: "Reader Support",
-        footerGuarantee: "7-day guarantee • Protected digital delivery",
-        footerEditionNote: "Editions available via Amazon KDP, Hotmart, and Hamally Official Store."
-      },
-      es: {
-        portal: "Área de Apoyo",
-        heroTag: "EDITORIAL TÉCNICA Y CIENTÍFICA",
-        heroTitle: "Manuales de Ingeniería, Agronomía y Tecnología Aplicada",
-        heroSub: "Obras técnicas elaboradas con rigor metodológico, acompañadas de hojas de cálculo, protocolos de campo y capítulos narrados en el Portal del Lector.",
-        heroBtnCat: "Explorar Catálogo de Obras",
-        heroBtnPortal: "Acceder al Portal del Lector (Área de Apoyo) →",
-        catTitle: "Catálogo de Publicaciones",
-        catDesc: "Seleccione una obra para conocer el contenido programático completo y elegir su modalidad de compra.",
-        coverCafe: "./manual-tecnico-da-cafeicultura-moderna/capa_estatica_es.png",
-        b1Cat: "Ingeniería Agronómica e IoT",
-        b1Title: "Manual Técnico de la Caficultura Moderna",
-        b1Desc: "Fisiología de Arábica, Conilon y Robusta, propagación clonal, sincronización lunar, riego localizado, automatización IoT, poscosecha y análisis sensorial SCA/CQI.",
-        b1Btn: "Ver Obra y Opciones de Compra →",
-        b2Cat: "Hardware y Sistemas Embebidos",
-        b2Title: "El Fin del Descarte Digital",
-        b2Desc: "Ingeniería inversa, reutilización de módulos electrónicos, sensores industriales y arquitectura de hardware sostenible.",
-        b2Btn: "En Preparación Editorial",
-        b3Cat: "Serie Técnica Hamally",
-        b3Title: "Nuevos Títulos en Producción",
-        b3Desc: "Nuevos manuales técnicos con calculadoras agronómicas, esquemas eléctricos y series de audio en revisión final.",
-        b3Btn: "Próximo Lanzamiento",
-        chHeading: "Modalidades de Adquisición",
-        chSub: "Elija el formato ideal para su perfil de estudio o trabajo de campo.",
-        ch1Title: "1. Amazon KDP (eBook o Impreso)",
-        ch1Desc: "Ideal para lectura en Kindle o adquisición de la edición física impresa bajo demanda a precio accesible.",
-        ch2Title: "2. Hotmart (Libro + Material Didáctico)",
-        ch2Desc: "Incluye el libro completo en PDF y acceso a hojas de cálculo y listas técnicas liberadas tras 7 días.",
-        ch3Title: "3. Sitio Oficial Hamally (Paquete Completo)",
-        ch3Desc: "Pago vía Pix con liberación inmediata del PDF, portada, material didáctico y serie de audios narrados.",
-        footerAbout: "Publicaciones técnicas de alta precisión en ingeniería agronómica, automatización IoT, hardware y tecnología aplicada.",
-        footerNavTitle: "Acceso Rápido",
-        footerCatalog: "Catálogo de Obras",
-        footerBook: "Manual de Caficultura Moderna",
-        footerPortal: "Portal del Lector (Área de Apoyo)",
-        footerContactTitle: "Soporte al Lector",
-        footerGuarantee: "Garantía de 7 días • Entrega digital protegida",
-        footerEditionNote: "Ediciones disponibles vía Amazon KDP, Hotmart y Tienda Oficial Hamally."
-      }
-    };
-
-    function mudarIdioma(idm) {
-      const t = TEXTOS_HOME[idm];
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("btn-" + idm).classList.add("active");
-
-      document.getElementById("nav-portal").textContent = t.portal;
-      document.getElementById("hero-tag").textContent = t.heroTag;
-      document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-sub").textContent = t.heroSub;
-      document.getElementById("hero-btn-cat").textContent = t.heroBtnCat;
-      document.getElementById("hero-btn-portal").textContent = t.heroBtnPortal;
-
-      document.getElementById("cat-title").textContent = t.catTitle;
-      document.getElementById("cat-desc").textContent = t.catDesc;
-      document.getElementById("cover-cafe").src = t.coverCafe;
-
-      document.getElementById("b1-cat").textContent = t.b1Cat;
-      document.getElementById("b1-title").textContent = t.b1Title;
-      document.getElementById("b1-desc").textContent = t.b1Desc;
-      document.getElementById("b1-btn").textContent = t.b1Btn;
-
-      document.getElementById("b2-cat").textContent = t.b2Cat;
-      document.getElementById("b2-title").textContent = t.b2Title;
-      document.getElementById("b2-desc").textContent = t.b2Desc;
-      document.getElementById("b2-btn").textContent = t.b2Btn;
-
-      document.getElementById("b3-cat").textContent = t.b3Cat;
-      document.getElementById("b3-title").textContent = t.b3Title;
-      document.getElementById("b3-desc").textContent = t.b3Desc;
-      document.getElementById("b3-btn").textContent = t.b3Btn;
-
-      document.getElementById("ch-heading").textContent = t.chHeading;
-      document.getElementById("ch-sub").textContent = t.chSub;
-      document.getElementById("ch1-title").textContent = t.ch1Title;
-      document.getElementById("ch1-desc").textContent = t.ch1Desc;
-      document.getElementById("ch2-title").textContent = t.ch2Title;
-      document.getElementById("ch2-desc").textContent = t.ch2Desc;
-      document.getElementById("ch3-title").textContent = t.ch3Title;
-      document.getElementById("ch3-desc").textContent = t.ch3Desc;
-
-      document.getElementById("footer-about").textContent = t.footerAbout;
-      document.getElementById("footer-nav-title").textContent = t.footerNavTitle;
-      document.getElementById("footer-link-catalog").textContent = t.footerCatalog;
-      document.getElementById("footer-link-book").textContent = t.footerBook;
-      document.getElementById("footer-link-portal").textContent = t.footerPortal;
-      document.getElementById("footer-contact-title").textContent = t.footerContactTitle;
-      document.getElementById("footer-guarantee").textContent = t.footerGuarantee;
-      document.getElementById("footer-edition-note").textContent = t.footerEditionNote;
-    }
-
-    mudarIdioma("pt");
-  </script>
-</body>
-</html>
