@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Técnico da Cafeicultura Moderna — Hamally Editora</title>
+  <meta name="description" content="Protocolos de Alta Produtividade para Arábica, Conilon e Robusta com Sincronização Lunar, Automação IoT e Pós-Colheita" />
+  <meta name="theme-color" content="#0B1622" />
+  <style>
+    :root {
+      --bg-main: #0B1622;
+      --bg-surface: #0f1d2d;
+      --bg-card: #132336;
+      --border-slate: #24364d;
+      --gold-metallic: #C5A059;
+      --gold-champagne: #D4AF37;
+      --accent-amber: #fbbf24;
+      --accent-amber-solid: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-orange: #f97316;
+      --accent-sky: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(ellipse 75% 40% at 12% 0%, rgba(197, 160, 89, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(56, 189, 248, 0.06) 0%, transparent 60%);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1280px, 92%);
+      margin: 0 auto;
+    }
+
+    
+    /* ===== PROTEÇÃO GLOBAL ANTI-CÓPIA, ANTI-IMPRESSÃO E ANTI-PRINT ===== */
+    html, body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+    body.privacy-blur {
+      filter: blur(22px) !important;
+      transition: filter 0.1s ease;
+    }
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+      }
+    }
+
+
+    /* ===== IDENTIDADE OFICIAL HAMALLY EDITORA ===== */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.78rem;
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.52rem;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      line-height: 1.1;
+    }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-metallic);
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.7);
+    }
+
+    .gold-rule {
+      height: 1px;
+      border: none;
+      margin: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.75) 20%, rgba(197, 160, 89, 0.75) 80%, transparent 100%);
+    }
+
+    /* ===== STICKY HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 22, 34, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-metallic);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.82rem 0;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover { color: var(--gold-champagne); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover { color: var(--text-primary); }
+
+    .lang-btn.active {
+      background: var(--gold-metallic);
+      color: #0B1622;
+    }
+
+    .btn-support-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid var(--gold-metallic);
+      color: var(--gold-champagne);
+      transition: all 0.2s ease;
+    }
+
+    .btn-support-header:hover {
+      background: var(--gold-metallic);
+      color: #0B1622;
+    }
+
+    /* ===== HERO ===== */
+    .hero-section {
+      padding: 2.5rem 0 1.6rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 14px;
+      padding: clamp(1.35rem, 3vw, 2.3rem);
+      box-shadow: 0 22px 50px rgba(3, 8, 16, 0.62);
+    }
+
+    .cover-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover-frame {
+      width: 100%;
+      max-width: 310px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-main);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: -10px 18px 36px rgba(3, 8, 16, 0.8);
+      transition: transform 0.28s ease;
+    }
+
+    .cover-frame:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      color: var(--gold-champagne);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .status-pill.is-published {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid #10b981;
+      color: #10b981;
+    }
+
+    .status-pill.is-soon {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid #fbbf24;
+      color: #fbbf24;
+    }
+
+    .hero-title {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.05rem;
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .audio-demo-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      border-left: 4px solid var(--gold-metallic);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .audio-demo-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-champagne);
+      margin: 0;
+    }
+
+    .hero-specs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      color: var(--gold-champagne);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-meta-author {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .hero-meta-author strong {
+      color: #f8fafc;
+    }
+
+    .hero-synopsis {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    /* ===== KDP SELECT 90-DAY COUNTDOWN BANNER ===== */
+    .kdp-select-banner {
+      background: linear-gradient(135deg, #0B1622 0%, #132336 100%);
+      border: 1.5px solid var(--gold-metallic);
+      border-radius: 12px;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.35rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(3, 8, 16, 0.45);
+    }
+
+    .kdp-select-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.16);
+      border: 1px solid var(--gold-metallic);
+      color: var(--gold-champagne);
+      margin-bottom: 0.5rem;
+    }
+
+    .kdp-select-text {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .kdp-select-timer {
+      display: inline-block;
+      margin-left: 0.35rem;
+      color: var(--gold-champagne);
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+    }
+
+    /* ===== PURCHASE CARDS (GRID DINÂMICO 1, 2, 3 OU 4 COLUNAS) ===== */
+    .offers-section {
+      padding: 1.2rem 0 2rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      color: #ffffff;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .purchase-grid {
+      display: grid;
+      gap: 1.25rem;
+      align-items: stretch;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .purchase-grid.cols-1 {
+      grid-template-columns: minmax(0, 480px);
+    }
+
+    .purchase-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 860px;
+    }
+
+    .purchase-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 1140px;
+    }
+
+    .purchase-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .offer-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-slate);
+      border-radius: 12px;
+      padding: 1.45rem;
+      box-shadow: 0 14px 36px rgba(3, 8, 16, 0.48);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .offer-card.is-featured {
+      border: 2px solid #10b981;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.11), #132336);
+    }
+
+    .offer-card.offer-card-gold {
+      border: 1px solid rgba(197, 160, 89, 0.72);
+      background: linear-gradient(180deg, rgba(197, 160, 89, 0.10), #132336);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-kdp {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .badge-hotmart {
+      background: rgba(249, 115, 22, 0.14);
+      color: #f97316;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+    }
+
+    .badge-pix {
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+    }
+
+    .badge-gold {
+      background: rgba(197, 160, 89, 0.16);
+      color: var(--gold-champagne);
+      border: 1px solid var(--gold-metallic);
+    }
+
+    .offer-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.12rem;
+      color: #ffffff;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .kdp-price-split {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin: 0.35rem 0 0.85rem;
+    }
+
+    .kdp-subprice {
+      background: rgba(11, 22, 34, 0.65);
+      border: 1px solid var(--border-slate);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+    }
+
+    .kdp-subprice-print {
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+
+    .kdp-subprice-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kdp-subprice .offer-price-wrap {
+      margin: 0.1rem 0 0;
+      min-height: 0;
+    }
+
+    .kdp-subprice .offer-price {
+      font-size: 1.28rem;
+    }
+
+    .offer-price-wrap {
+      margin: 0.35rem 0 0.9rem;
+      min-height: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .price-from {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.15rem;
+    }
+
+    .offer-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.87rem;
+      line-height: 1.4;
+    }
+
+    .benefit-item.chk-yes {
+      color: #f8fafc;
+    }
+
+    .benefit-item.chk-yes .benefit-mark {
+      color: #10b981;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .benefit-item.chk-no {
+      color: #94a3b8;
+    }
+
+    .benefit-item.chk-no .benefit-mark {
+      color: #94a3b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-kdp-ebook {
+      background: #f59e0b;
+      color: #0B1622;
+      font-weight: 800;
+    }
+
+    .btn-kdp-ebook:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .btn-kdp-print {
+      background: transparent;
+      border: 1px solid #fbbf24;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .btn-kdp-print:hover {
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .btn-hotmart {
+      background: #f97316;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .btn-hotmart:hover {
+      background: #ea580c;
+      transform: translateY(-1px);
+    }
+
+    .btn-pix {
+      background: #10b981;
+      color: #0B1622;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-pix:hover {
+      background: #34d399;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
+      color: #0B1622;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(197, 160, 89, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-sky {
+      background: #38bdf8;
+      color: #0B1622;
+      font-weight: 800;
+    }
+
+    .btn-sky:hover {
+      background: #7dd3fc;
+    }
+
+    .btn.is-disabled {
+      opacity: 0.48;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* ===== QUICK SUPPORT BAR ===== */
+    .support-bar-section {
+      padding: 0.4rem 0 2.2rem;
+    }
+
+    .support-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      border-left: 4px solid var(--gold-metallic);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+    }
+
+    .support-bar-copy h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1.06rem;
+      color: #ffffff;
+    }
+
+    .support-bar-copy p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .support-bar .btn {
+      width: auto;
+      white-space: nowrap;
+      padding: 0.72rem 1.35rem;
+    }
+
+    /* ===== CHAPTERS GRID ===== */
+    .chapters-section {
+      padding: 1rem 0 4rem;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-slate);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--gold-metallic);
+      transform: translateY(-2px);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-champagne);
+      background: var(--bg-surface);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .chapter-topics {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .chapters-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-slate);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #0B1622;
+      border-top: 1px solid var(--gold-metallic);
+      padding: 2.6rem 0 2rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 1.8rem;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+      color: var(--gold-champagne);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover { color: var(--gold-champagne); }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ===== PIX CHECKOUT MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 18, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: min(500px, 100%);
+      background: var(--bg-card);
+      border: 2px solid #10b981;
+      border-radius: 12px;
+      padding: 1.65rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-slate);
+      background: var(--bg-surface);
+      color: #f8fafc;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      margin: 0 0 0.35rem;
+      padding-right: 2rem;
+      font-size: 1.2rem;
+      color: #10b981;
+    }
+
+    .modal-sub {
+      margin: 0 0 1rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-slate);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .modal-summary strong {
+      color: var(--gold-champagne);
+      font-size: 1.08rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.38rem;
+    }
+
+    .input-dark {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-slate);
+      background: var(--bg-surface);
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 0.85rem;
+    }
+
+    .input-dark:focus { border-color: #10b981; }
+
+    .pix-qr-box {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #ffffff;
+      width: fit-content;
+      margin: 0.75rem auto;
+    }
+
+    .pix-qr-box img {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+
+    .pix-code-area {
+      width: 100%;
+      min-height: 70px;
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-slate);
+      background: var(--bg-surface);
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      resize: none;
+      margin-bottom: 0.6rem;
+    }
+
+    .pix-manual-box {
+      margin-top: 0.25rem;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      color: var(--gold-champagne);
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    .pix-status-pill {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-metallic);
+      color: var(--gold-champagne);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .pix-paid-box {
+      text-align: center;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid #10b981;
+      margin-top: 0.75rem;
+    }
+
+    .pix-paid-box h4 {
+      margin: 0 0 0.4rem;
+      color: #10b981;
+      font-size: 1.15rem;
+    }
+
+    .pix-error {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      margin-top: 0.65rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1120px) {
+      .purchase-grid.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-badges, .hero-specs { justify-content: center; }
+      .audio-demo-box { text-align: left; }
+      .purchase-grid.cols-3,
+      .purchase-grid.cols-2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .purchase-grid.cols-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="https://livros.hamally.store" class="brand-lockup" target="_blank" rel="noopener noreferrer">
+          <span class="brand-emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#C5A059" stroke-width="4.5" />
+  <path d="M 46 148 A 72 72 0 1 1 154 148" fill="none" stroke="#C5A059" stroke-width="5" stroke-linecap="round" />
+  <path d="M 74 64 H 88 V 93 H 112 V 64 H 126 V 134 H 112 V 106 H 88 V 134 H 74 Z" fill="none" stroke="#C5A059" stroke-width="4.2" stroke-linejoin="round" />
+</svg></span>
+          <span class="brand-wordmark">HAMALLY EDITORA <span class="brand-dot" aria-hidden="true"></span></span>
+        </a>
+        <a href="https://app.hamally.store" target="_blank" rel="noopener noreferrer" class="btn-support-header" id="btnHeaderApoio">
+          Área do Leitor / Acessar Meu Livro
+        </a>
+      </div>
+
+      <nav class="header-nav">
+        <a href="#ofertas" class="nav-link" id="navOfertas">Edições &amp; Compra</a>
+        <a href="#modulos" class="nav-link" id="navModulos">Módulos da Obra</a>
+        <a href="#rodape" class="nav-link" id="navSuporte">Suporte</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="cover-stage">
+            <div class="cover-frame">
+              <img id="heroCoverImg" src="./assets/capa_estatica_pt.png" alt="Manual Técnico da Cafeicultura Moderna" />
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-badges">
+              <span class="tag-pill" id="heroTag">Engenharia Agronômica</span>
+              <span class="status-pill is-published" id="heroStatus">EDIÇÃO PUBLICADA • ACESSO DISPONÍVEL</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Manual Técnico da Cafeicultura Moderna</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Protocolos de Alta Produtividade para Arábica, Conilon e Robusta com Sincronização Lunar, Automação IoT e Pós-Colheita</p>
+            
+            <div id="audioDemoBox" class="audio-demo-box" style="display:block;">
+              <p id="audioDemoTitle" class="audio-demo-title">🎧 Ouça a apresentação / amostra do Audiobook</p>
+              <audio id="audioDemoPlayer" src="./assets/demo_pt.mp3" controls controlsList="nodownload" style="width:100%; height:38px; margin-top:0.5rem"></audio>
+            </div>
+            <div class="hero-specs" id="heroSpecs">1ª Edição Técnica • 2026 • Formato 7.0&quot; × 10.0&quot; • 10 Módulos</div>
+            <p class="hero-meta-author">
+              <span id="lblAutor">Autoria</span>: <strong id="valAutor">Willian Corrêa de Moraes</strong>
+              &nbsp;•&nbsp;
+              <span id="lblEditora">Selo Editorial</span>: <strong>Hamally Editora</strong>
+            </p>
+            <p class="hero-synopsis" id="heroSynopsis">O Manual Técnico da Cafeicultura Moderna substitui o manejo empírico por protocolos quantitativos auditáveis do viveiro à exportação. Reúne ecofisiologia comparada de Coffea arabica e Coffea canephora (Conilon e Robusta), nutrição de precisão, sincronização biofísica lunar, déficit hídrico controlado (RDI), automação IoT em campo, engenharia pós-colheita (Natural, CD, Honey e biorreatores anaeróbios), termodinâmica de torra, protocolos sensoriais SCA/CQI, custos CONAB/CEPEA, rastreabilidade EUDR desmatamento-zero e estratégia de hedge 33/33/34.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offers-section" id="ofertas">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="cardsSectionTitle">Escolha seu Formato de Aquisição</h2>
+          <p id="cardsSectionSub">Compare os canais ativos disponíveis e escolha a melhor edição para seu estudo.</p>
+        </div>
+
+        
+
+        <div class="purchase-grid cols-4" id="purchaseGrid">
+          
+          <!-- CARD 1: AMAZON KDP (eBook + Impresso) -->
+          <article class="offer-card" id="cardKdp">
+            <div>
+              <span class="card-badge badge-kdp" id="kdpBadge">EDIÇÃO ECONÔMICA • KINDLE</span>
+              <h3 id="kdpTitle">Amazon Kindle (eBook)</h3>
+
+              <div class="kdp-price-split">
+                <div id="kdpEbookPriceBox" class="kdp-subprice">
+                  <span class="kdp-subprice-label" id="kdpEbookLabel">eBook Digital Kindle</span>
+                  <div id="kdpPriceWrap"><div class="offer-price-wrap"><span class="price-from">De R$ 39,90</span><div class="offer-price">Por R$ 29,90</div></div></div>
+                </div>
+                <div id="kdpPrintPriceBox" class="kdp-subprice kdp-subprice-print">
+                  <span class="kdp-subprice-label" id="kdpPrintLabel">Livro Impresso (Capa Comum / Paperback)</span>
+                  <div id="kdpPrintPriceWrap"><div class="offer-price-wrap"><div class="offer-price">143,00</div></div></div>
+                </div>
+              </div>
+
+              <ul class="benefits-list" id="kdpBenefits">
+                <li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Leitura imediata do eBook digital no Kindle / App</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Opção de livro físico impresso sob demanda pela Amazon</span></li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a href="https://www.amazon.com.br/dp/B0HTKF7FD5" target="_blank" rel="noopener noreferrer" class="btn btn-kdp-ebook" id="btnKdpEbook">
+                Comprar eBook na Amazon KDP
+              </a>
+              <a href="https://www.amazon.com/dp/B0HTX8ZQGZ" target="_blank" rel="noopener noreferrer" class="btn btn-kdp-print" id="btnKdpPrint">
+                Comprar Livro Impresso (KDP)
+              </a>
+            </div>
+          </article>
+          
+          <!-- CARD 2: HOTMART (Sem Audiobook) -->
+          <article class="offer-card" id="cardHotmart">
+            <div>
+              <span class="card-badge badge-hotmart" id="hotmartBadge">COMPRA SEGURA • CARTÃO / BOLETO</span>
+              <h3 id="hotmartTitle">Hotmart (PDF + Garantia 7 Dias)</h3>
+              <div id="hotmartPriceWrap"><div class="offer-price-wrap"><span class="price-from">De R$ 60,80</span><div class="offer-price">Por R$ 39,90</div></div></div>
+              <ul class="benefits-list" id="hotmartBenefits">
+                <li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>eBook PDF completo em alta resolução</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Pagamento via Cartão, Boleto ou Pix na Hotmart (garantia de 7 dias)</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos (liberados após 7 dias)</span></li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a href="https://pay.hotmart.com/N108635280E" target="_blank" rel="noopener noreferrer" class="btn btn-hotmart" id="btnHotmart">
+                Comprar na Hotmart
+              </a>
+            </div>
+          </article>
+          
+          <!-- CARD 3: SITE PRÓPRIO (PIX DIRETO INTEGRADO AO WORKER) -->
+          <article class="offer-card is-featured" id="cardSitePix">
+            <div>
+              <span class="card-badge badge-pix" id="pixBadge">MAIS VENDIDO • MELHOR CUSTO-BENEFÍCIO</span>
+              <h3 id="pixTitle">Pix Direto (Pacote Completo)</h3>
+              <div id="pixPriceWrap"><div class="offer-price-wrap"><span class="price-from">De R$ 67,00</span><div class="offer-price">Por R$ 49,99</div></div></div>
+              <ul class="benefits-list" id="pixBenefits">
+                <li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>eBook PDF completo em alta resolução</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Audiobook completo (Audiobook completo narrado em alta definição)</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Liberação instantânea no Portal do Leitor</span></li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-pix" id="btnAbrirPix">Comprar no Site (Pix)</button>
+            </div>
+          </article>
+          
+          <!-- CARD 4: PACOTE AVULSO MATERIAIS DIDÁTICOS + AUDIOBOOK -->
+          <article class="offer-card offer-card-gold" id="materialsStandaloneCard">
+            <div>
+              <span class="card-badge badge-gold" id="matBadge">COMPLEMENTO KINDLE • AVULSO</span>
+              <h3 id="matTitle">Materiais Didáticos + Audiobook</h3>
+              <div id="matPriceWrap"><div class="offer-price-wrap"><span class="price-from">De R$ 19,99</span><div class="offer-price">Por R$ 14,90</div></div></div>
+              <ul class="benefits-list" id="matBenefits">
+                <li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Audiobook completo (Audiobook completo narrado em alta definição)</span></li><li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>Liberação imediata no Portal do Leitor (ideal para quem comprou no Kindle)</span></li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-gold" id="btnMaterialsAction">Comprar Apenas os Materiais de Apoio</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-bar-section">
+      <div class="container">
+        <div class="support-bar">
+          <div class="support-bar-copy">
+            <h3 id="supportBarTitle">Já adquiriu sua edição na Hotmart ou no Site Oficial?</h3>
+            <p id="supportBarDesc">Acesse o Leitor Online Exclusivo, materiais didáticos e audiobook na Área do Leitor.</p>
+          </div>
+          <a href="https://app.hamally.store" target="_blank" rel="noopener noreferrer" class="btn btn-sky" id="supportBarBtn">
+            Área do Leitor / Acessar Meu Livro
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapters-section" id="modulos">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="chaptersTitle">Módulos &amp; Capítulos da Obra</h2>
+          <p id="chaptersSub">Estrutura completa extraída do conteúdo oficial da publicação.</p>
+        </div>
+        <div class="chapters-grid" id="chapters-grid">
+          
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 01</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 1 — Fisiologia Comparada e Ecofisiologia de Coffea arabica, Coffea canephora (Conilon e Robusta)</h3>
+            <ul class="chapter-topics"><li>1.1 Bases Genéticas, Citogenéticas e Morfoanatômicas: Tetraploidia (C. arabica) versus Diploidia Alógama (C. canephora Grupos Conilon e Robusta)</li><li>1.2 Arquitetura Radicular, Dimorfismo de Ramos (Ortotrópicos e Plagiotrópicos) e Dinâmica de Crescimento Vegetativo</li><li>1.3 Metabolismo Fotossintético C3, Condutância Estomática, Ponto de Compensação Luminosa e Respostas ao Déficit de Pressão de Vapor (DPV)</li><li>1.4 Zoneamento Agroclimático, Limiares Térmicos, Fotoperíodo Indutivo e Estresse Oxidativo por Altas e Baixas Temperaturas</li><li>1.5 Fenologia Reprodutiva (Escala de Pezzopane e BBCH), Indução Floral, Antese, Chumbinho, Granação e Partição de Fotoassimilados</li><li>1.6 Protocolo de Diagnóstico Ecofisiológico em Campo e Índices Bioclimáticos Operacionais</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 02</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 2 — Implantação, Propagação Clonal, Viveiros Tecnificados e Nutrição Mineral de Precisão</h3>
+            <ul class="chapter-topics"><li>2.1 Engenharia de Implantação: Sistematização Topográfica, Arruamento Nivelado, Subsolagem Profunda e Arranjos Espaciais de Plantio</li><li>2.2 Propagação Seminífera versus Propagação Clonal: Jardins Clonais Superadensados, Estaquia Ortotrópica, Miniestaquia e Embriogênese Somática</li><li>2.3 Engenharia de Viveiros Tecnificados: Substratos Estabilizados, Ambiência, Irrigação por Microaspersão, Poda de Raízes e Aclimatação (Rustificação)</li><li>2.4 Compatibilidade Genética em Policlones de C. canephora, Sincronia de Florescimento e Polinização Cruzada Dirigida</li><li>2.5 Química de Solos Tropicais: Calagem Profunda, Gessagem Subsuperficial, Fosfatagem Corretiva e Construção da Fertilidade do Perfil (0–60 cm)</li><li>2.6 Curvas de Acúmulo e Absorção Nutricional (Macro e Micronutrientes), Parcelamento Fenológico, Balanço de Massa e Diagnóstico Foliar (DRIS e Faixas de Suficiência)</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 03</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 3 — Sincronização Lunar Aplicada à Cafeicultura: Fases Sinódicas, Dinâmica de Seiva, Poda, Plantio e Colheita</h3>
+            <ul class="chapter-topics"><li>3.1 Fundamentos Biofísicos dos Ciclos Lunares na Fisiologia Vegetal: Ciclo Sinódico (29,53 dias), Ciclo Anomalístico (Perigeu/Apogeu) e Ciclo Trópico (Lunisticial)</li><li>3.2 Forças Gravitacionais de Maré, Potencial Matricial da Água no Solo, Pressão Radicular e Fluxo Xilemático/Floemático da Seiva</li><li>3.3 Fotomorfogênese Noturna: Luminosidade Lunar, Fitocromos (Pr / Pfr), Ritmos Circadianos Endógenos e Emissão de Raízes Finas</li><li>3.4 Protocolos Lunares para Estaquia, Enraizamento em Viveiro, Transplantio no Campo e Adubação Foliar/Via Solo</li><li>3.5 Manejo de Podas Técnicas (Recepa, Decote, Esqueletamento, Desbrota e Poda Programada de Ciclo) Sincronizadas pela Dinâmica da Seiva</li><li>3.6 Influência da Fase Lunar na Colheita, Teor de Sólidos Solúveis (°Brix), Densidade de Grãos e Cinética de Secagem Pós-Colheita</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 04</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 4 — Manejo Hídrico, Irrigação Localizada, Fertirrigação e Controle de Déficit Hídrico</h3>
+            <ul class="chapter-topics"><li>4.1 Relações Hídricas no Sistema Solo-Planta-Atmosfera (SPAC): Potencial Hídrico Foliar (Ψw), Curva de Retenção de Água no Solo (CRA) e Água Facilmente Disponível (AFD)</li><li>4.2 Evapotranspiração da Cultura (ETc), Equação de Penman-Monteith (FAO-56) e Coeficientes de Cultura (Kc e KL) para Arábica, Conilon e Robusta</li><li>4.3 Dimensionamento Hidráulico de Irrigação Localizada (Gotejamento Superficial e Subsuperficial): Perda de Carga, Coeficiente de Uniformidade de Christiansen (CUC) e Uniformidade de Distribuição (CUD)</li><li>4.4 Estratégias de Déficit Hídrico Controlado (RDI): Estresse Hídrico Programado no Pré-Florescimento para Uniformização da Antese e Concentração de Maturação</li><li>4.5 Engenharia de Fertirrigação: Injetores Venturi e Bombas Dosadoras, Compatibilidade Iônica, Condutividade Elétrica (CE), pH da Solução e Prevenção de Precipitados</li><li>4.6 Manutenção Preventiva de Malhas Hidráulicas: Cloração, Acidificação, Retrolavagem de Filtros de Areia/Disco e Desobstrução Química de Emissores</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 05</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 5 — Arquitetura de Automação IoT no Campo: Sensores de Solo/Clima, Telemetria sem Fio, Malhas de Controle e Balanço Energético</h3>
+            <ul class="chapter-topics"><li>5.1 Instrumentação Agrometeorológica e Edáfica: Sensores Capacitivos (FDR/TDR), Tensiômetros Eletrônicos, Sondas Multiparamétricas (CE, Temperatura, pH) e Dendrômetros</li><li>5.2 Redes de Sensores sem Fio (WSN) em Topografias Acidentadas e Sombreadas: Modulação de Espectro Espalhado, Orçamento de Enlace (Link Budget), Zona de Fresnel e Topologias Mesh/Estrela</li><li>5.3 Gateways de Borda (Edge Computing), Protocolos de Telemetria Leve (MQTT, CoAP, Modbus RTU/RS-485) e Tolerância a Falhas Offline</li><li>5.4 Malhas de Controle Fechado (PID e Lógica Fuzzy) para Acionamento Autônomo de Válvulas Solenoides, Bombas com Inversor de Frequência e Dosadores de Fertirrigação</li><li>5.5 Dimensionamento de Microrredes Fotovoltaicas Off-Grid para Nós Sensores e Estações de Bombeamento: Balanço Energético, Autonomia de Baterias e Proteção contra Surtos Atmosféricos (DPS)</li><li>5.6 Segurança Física, Calibração Gravimétrica de Sensores de Umidade e Arquitetura de Armazenamento de Séries Temporais (Time-Series Database)</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 06</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 6 — Manejo Integrado de Pragas, Doenças e Bioestimulação Fisiológica de Baixo Impacto</h3>
+            <ul class="chapter-topics"><li>6.1 Epidemiologia e Níveis de Dano Econômico (NDE) das Principais Pragas: Broca-do-Café (Hypothenemus hampei), Bicho-Mineiro (Leucoptera coffeella), Ácaros e Cochonilhas</li><li>6.2 Etiologia e Modelagem Climática de Doenças Fúngicas e Bacterianas: Ferrugem (Hemileia vastatrix), Cercosporiose, Phoma, Mancha-Manteigosa e Nematoides (Meloidogyne spp.)</li><li>6.3 Amostragem Sistemática por Talhão, Monitoramento por Armadilhas Semioquímicas e Índices de Infestação Georreferenciados</li><li>6.4 Controle Biológico Aplicado e Conservativo: Fungos Entomopatogênicos (Beauveria bassiana, Metarhizium anisopliae), Bacillus spp., Trichoderma spp. e Parasitoides</li><li>6.5 Caldas Fitoprotetoras Clássicas (Bordalesa, Viçosa e Sulfocálcica), Indutores de Resistência Sistêmica Adquirida (RSA) e Bioestimulação com Aminoácidos, Extratos Algáceos e Ácidos Húmicos/Fúlvicos</li><li>6.6 Tecnologia de Aplicação: Espectro de Gotas (DMV), Volume de Calda Baseado no Índice de Área Foliar (TRV), Condições Psicrométricas Limites e Prevenção de Deriva</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 07</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 7 — Maturação Fisiológica, Ponto Ótimo de Colheita Seletiva e Mecanizada</h3>
+            <ul class="chapter-topics"><li>7.1 Bioquímica da Maturação do Fruto: Evolução de Açúcares Redutores e Não Redutores, Ácidos Clorogênicos, Trigonelina, Cafeína, Lipídios e Compostos Voláteis Precursores</li><li>7.2 Cinética da Força de Desprendimento Físico do Pedúnculo (FDF) em Frutos Verdes e Cerejas e Índices de Maturação Ótima (°Brix, Relação °Brix/Acidez e Colorimetria CIELAB)</li><li>7.3 Planejamento Operacional de Colheita: Estimativa de Safra por Amostragem Estratificada, Mapeamento de Maturação e Escalonamento de Talhões por Ciclo (Precoce, Médio e Tardio)</li><li>7.4 Modalidades de Colheita: Derriça Manual Seletiva no Pano, Colheita Semimecanizada (Derriçadores Portáteis e Tratorizados) e Colhedoras Automotrizes</li><li>7.5 Cinética de Vibração Mecânica: Calibração de Frequência (Hz), Amplitude de Oscilação de Varetas e Velocidade de Deslocamento para Colheita Seletiva de Cerejas com Mínimo Dano Foliar</li><li>7.6 Logística de Pós-Colheita Imediata: Tempo Máximo de Espera entre Derriça e Recepção, Controle de Temperatura da Massa de Frutos e Prevenção de Fermentações Indesejadas no Campo</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 08</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 8 — Engenharia Pós-Colheita: Via Seca, Via Úmida, Fermentação Controlada e Secagem de Precisão</h3>
+            <ul class="chapter-topics"><li>8.1 Engenharia da Unidade de Beneficiamento Úmido: Recepção na Moega, Abanação, Lavador Hidráulico de Fluxo Contínuo e Separação Densimétrica (Boia vs. Cereja/Verde)</li><li>8.2 Processamentos Clássicos e Híbridos: Via Seca (Natural), Descascado (CD), Despolpado (Washed) e Desmucilado Mecânico/Semilavado (Honey: Yellow, Red e Black)</li><li>8.3 Biotecnologia da Fermentação Controlada: Microbiologia Indígena vs. Culturas Iniciadoras (Leveduras e Bactérias Láticas), Biorreatores Aeróbios e Anaeróbios, Maceração Carbônica e Monitoramento de pH, °Brix e Temperatura</li><li>8.4 Termodinâmica e Psicrometria da Secagem do Café: Curvas de Dessorção, Água Livre vs. Água Ligada, Taxa de Secagem e Limites Térmicos da Massa de Grãos (≤ 40 °C para Cafés Especiais)</li><li>8.5 Infraestrutura de Secagem: Terreiros Pavimentados, Terreiros Suspensos, Estufas Agrícolas com Exaustão e Secadores Mecânicos (Rotativos, Verticais de Fluxo Cruzado/Concorrente e Camada Fixa com Inversão de Fluxo)</li><li>8.6 Repouso Estabilizador em Tulhas de Madeira/Silos Ventilados, Equilíbrio Higroscópico (11,0% a 11,5% b.u.), Atividade de Água (aw &lt; 0,60) e Beneficiamento Seco</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 09</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 9 — Classificação Física, Análise Sensorial (Protocolo SCA/CQI), Torra Técnica e Rastreabilidade</h3>
+            <ul class="chapter-topics"><li>9.1 Classificação Física Oficial (COB e Padrões Internacionais Green Coffee): Tabela de Defeitos Intrínsecos (Tipo 1) e Extrínsecos (Tipo 2), Equivalência de Pontos, Peneiras Granulométricas (Chato e Moca), Cor e Aspecto</li><li>9.2 Física e Química da Torra de Amostra e Torra Comercial: Transferência de Calor (Condução, Convecção e Radiação), Reações de Maillard, Degradação de Strecker, Caramelização, Pirólise, First Crack e Development Time Ratio (DTR)</li><li>9.3 Protocolos Internacionais de Análise Sensorial: Metodologia para Coffea arabica (Specialty Coffee) e Protocolo Específico para Coffea canephora (Fine Robusta / Conilon Especial)</li><li>9.4 Atributos Sensoriais Quantitativos e Qualitativos: Fragrância/Aroma, Sabor, Finalização, Acidez, Corpo, Equilíbrio, Doçura, Uniformidade, Xícara Limpa e Calibração de Painel de Provadores</li><li>9.5 Embalagens de Alta Barreira (Herméticas a Oxigênio e Umidade), Armazenamento Climatizado de Café Verde e Preservação do Potencial Sensorial na Exportação</li><li>9.6 Arquitetura de Rastreabilidade de Lote (Do Talhão à Xícara): Identificação Unívoca, Registro de Variáveis de Campo/Pós-Colheita e Laudos Técnicos Auditáveis</li></ul>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">Módulo 10</span>
+            </div>
+            <h3 class="chapter-title">Capítulo 10 — Gestão Econômica, Custos de Produção por Hectare, Certificações e Comercialização Global</h3>
+            <ul class="chapter-topics"><li>10.1 Estrutura de Custos na Cafeicultura segundo a Metodologia CONAB/CEPEA: Custo Operacional Efetivo (COE), Custo Operacional Total (COT) e Custo Total (CT) por Hectare e por Saca Beneficiada (60 kg)</li><li>10.2 Modelagem de Viabilidade Financeira de Lavouras Perenes: Fluxo de Caixa Descontado (15–20 anos), Valor Presente Líquido (VPL), Taxa Interna de Retorno (TIR), Payback Descontado e Custo da Bienalidade</li><li>10.3 Indicadores de Eficiência Operacional e Produtividade: Sacas/ha, Rendimento de Coco/Cereja para Café Beneficiado (Renda), Produtividade da Mão de Obra e Custo Hora-Máquina</li><li>10.4 Certificações Socioambientais, Rastreabilidade Desmatamento-Zero e Créditos de Carbono: Requisitos de Conformidade, Balanço de Gases de Efeito Estufa (GEE) e Sequestro de Carbono no Solo e Biomassa</li><li>10.5 Dinâmica de Formação de Preços no Mercado Internacional: Bolsas de Futuros (Contratos Arábica e Robusta), Diferenciais Físicos (Basis), Câmbio e Análise de Volatilidade</li><li>10.6 Estratégias de Hedge e Comercialização: Contratos a Termo (CPR Física e Financeira), Mercado Futuro, Travas com Opções (Put / Call), Barter de Insumos e Venda Direta de Microlotes (Direct Trade)</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="rodape">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="https://livros.hamally.store" class="brand-lockup" target="_blank" rel="noopener noreferrer" style="margin-bottom:0.75rem;">
+            <span class="brand-emblem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#C5A059" stroke-width="4.5" />
+  <path d="M 46 148 A 72 72 0 1 1 154 148" fill="none" stroke="#C5A059" stroke-width="5" stroke-linecap="round" />
+  <path d="M 74 64 H 88 V 93 H 112 V 64 H 126 V 134 H 112 V 106 H 88 V 134 H 74 Z" fill="none" stroke="#C5A059" stroke-width="4.2" stroke-linejoin="round" />
+</svg></span>
+            <span class="brand-wordmark">HAMALLY EDITORA <span class="brand-dot" aria-hidden="true"></span></span>
+          </a>
+          <p id="footerTagline" style="margin:0; max-width:46ch; font-size:0.88rem;">
+            Publicações técnicas, científicas e editoriais independentes com rigor e acabamento editorial.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footerLinksTitle">Acesso Rápido</h4>
+          <ul class="footer-links">
+            <li><a href="https://livros.hamally.store" target="_blank" rel="noopener noreferrer" id="footerCatalog">Catálogo Completo (livros.hamally.store)</a></li>
+            <li><a href="https://app.hamally.store" target="_blank" rel="noopener noreferrer" id="footerApoio">Área do Leitor / Acessar Meu Livro</a></li>
+            <li><a href="#ofertas" id="footerOfertas">Opções de Compra</a></li>
+            <li><a href="#modulos" id="footerModulos">Grade de Módulos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footerSupportTitle">Atendimento &amp; Suporte</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:contato@hamally.store">contato@hamally.store</a></li>
+            <li><a href="mailto:suporte@hamally.store">suporte@hamally.store</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="gold-rule" />
+
+      <div class="footer-bottom">
+        <span id="footerCopy">© 2026 Hamally Editora • Todos os direitos reservados.</span>
+        <span>https://livros.hamally.store/Manual-Tecnico-da-Cafeicultura-Moderna</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CHECKOUT PIX -->
+  <div class="modal-backdrop" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="btnClosePixModal" aria-label="Fechar">×</button>
+      <h3 class="modal-title" id="pixModalTitle">Checkout Direto via Pix — Hamally Editora</h3>
+      <p class="modal-sub" id="pixModalSub">Informe seu e-mail para gerar o QR Code Pix e liberar seu acesso imediato ao Leitor Online.</p>
+
+      <div class="modal-summary">
+        <span id="pixBookSummaryTitle">Manual Técnico da Cafeicultura Moderna</span>
+        <strong id="pixModalPrice">R$ 49,99</strong>
+      </div>
+
+      <div id="pixManualKeyBox" class="pix-manual-box hidden"></div>
+
+      <form id="pixForm">
+        <label class="field-label" for="pixEmailInput" id="pixEmailLabel">Seu melhor e-mail (para registro do acesso)</label>
+        <input type="email" id="pixEmailInput" class="input-dark" placeholder="seunome@exemplo.com" required />
+        <button type="submit" class="btn btn-pix" id="pixGenerateBtn">Gerar QR Code Pix</button>
+      </form>
+
+      <div id="pixErrorBox" class="pix-error hidden"></div>
+
+      <div id="pixResultArea" class="hidden">
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin:0.5rem 0;" id="pixScanHint">
+          Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix abaixo:
+        </p>
+        <div class="pix-qr-box" id="pixQrBox">
+          <img id="pixQrImg" src="" alt="QR Code Pix" />
+        </div>
+        <textarea id="pixCopiaCola" class="pix-code-area" readonly></textarea>
+        <button type="button" class="btn btn-kdp-print" id="pixCopyBtn">Copiar Código Pix</button>
+        <div class="pix-status-pill" id="pixStatusPill">
+          Aguardando confirmação do pagamento (verificando automaticamente a cada 5s)...
+        </div>
+      </div>
+
+      <div id="pixPaidArea" class="pix-paid-box hidden">
+        <h4 id="pixPaidTitle">Pagamento Confirmado!</h4>
+        <p id="pixPaidDesc" style="margin:0 0 0.9rem; font-size:0.9rem; color:var(--text-secondary);">
+          Seu acesso ao Leitor Online Exclusivo já está liberado.
+        </p>
+        <a id="pixAccessLink" href="https://app.hamally.store/" target="_blank" rel="noopener noreferrer" class="btn btn-pix">
+          Acessar Meu Livro Agora
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      
+      /* ===== PROTEÇÃO GLOBAL ANTI-CÓPIA, ANTI-IMPRESSÃO E ANTI-PRINT ===== */
+      (function initPrivacyShield() {
+        document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        document.addEventListener("dragstart", function (e) { e.preventDefault(); });
+        document.addEventListener("selectstart", function (e) {
+          const tag = e.target && e.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          e.preventDefault();
+        });
+
+        function activateBlurShield(autoClearMs) {
+          document.body.classList.add("privacy-blur");
+          if (autoClearMs) {
+            setTimeout(function () {
+              if (document.hasFocus() && !document.hidden) {
+                document.body.classList.remove("privacy-blur");
+              }
+            }, autoClearMs);
+          }
+        }
+
+        document.addEventListener("keydown", function (e) {
+          const key = (e.key || "").toLowerCase();
+          const ctrl = e.ctrlKey || e.metaKey;
+          if (e.key === "F12" || e.keyCode === 123) {
+            e.preventDefault();
+            return;
+          }
+          if (e.key === "PrintScreen" || e.keyCode === 44) {
+            e.preventDefault();
+            activateBlurShield(1800);
+            try { if (navigator.clipboard) navigator.clipboard.writeText(""); } catch (_err) {}
+            return;
+          }
+          if (ctrl && e.shiftKey && ["i", "j", "c", "s"].includes(key)) {
+            e.preventDefault();
+            return;
+          }
+          if (ctrl && ["s", "p", "u"].includes(key)) {
+            e.preventDefault();
+            return;
+          }
+          if (ctrl && key === "c") {
+            const active = document.activeElement;
+            if (!active || active.id !== "pixCopiaCola") {
+              e.preventDefault();
+            }
+          }
+        });
+
+        window.addEventListener("blur", function () {
+          activateBlurShield(0);
+        });
+        window.addEventListener("focus", function () {
+          document.body.classList.remove("privacy-blur");
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            activateBlurShield(0);
+          } else if (document.hasFocus()) {
+            document.body.classList.remove("privacy-blur");
+          }
+        });
+      })();
+
+
+      const UI_TEXTS = {
+  "pt": {
+    "html_lang": "pt-BR",
+    "nav_ofertas": "Edições & Compra",
+    "nav_modulos": "Módulos da Obra",
+    "nav_suporte": "Suporte",
+    "btn_area_leitor": "Área do Leitor / Acessar Meu Livro",
+    "status_publicado": "EDIÇÃO PUBLICADA • ACESSO DISPONÍVEL",
+    "status_em_breve": "EM BREVE • PRÉ-LANÇAMENTO",
+    "autor_label": "Autoria",
+    "editora_label": "Selo Editorial",
+    "audio_demo_title": "🎧 Ouça a apresentação / amostra do Audiobook",
+    "cards_section_title": "Escolha seu Formato de Aquisição",
+    "cards_section_sub": "Compare os canais ativos disponíveis e escolha a melhor edição para seu estudo.",
+    "price_from_prefix": "De",
+    "price_to_prefix": "Por",
+    "kdp_ebook_label": "eBook Digital Kindle",
+    "kdp_print_label": "Livro Impresso (Capa Comum / Paperback)",
+    "kdp_select_badge": "EXCLUSIVIDADE AMAZON KDP SELECT (90 DIAS)",
+    "kdp_select_prefix": "Vendas diretas no site e pacotes completos liberados após o período de exclusividade Amazon:",
+    "kdp_select_days_tpl": "Faltam {days} dias ({hh}:{mm}:{ss})",
+    "em_breve_btn": "Em Breve",
+    "support_bar_title": "Já adquiriu sua edição na Hotmart ou no Site Oficial?",
+    "support_bar_desc_rich": "Acesse o Leitor Online Exclusivo, materiais didáticos e audiobook na Área do Leitor.",
+    "support_bar_desc_clean": "Acesse o Leitor Online Exclusivo, atualizações técnicas e suporte ao leitor.",
+    "support_bar_btn": "Área do Leitor / Acessar Meu Livro",
+    "chapters_title": "Módulos & Capítulos da Obra",
+    "chapters_sub": "Estrutura completa extraída do conteúdo oficial da publicação.",
+    "module_prefix": "Módulo",
+    "chapters_empty": "Estrutura de módulos em atualização.",
+    "footer_tagline": "Publicações técnicas, científicas e editoriais independentes com rigor e acabamento editorial.",
+    "footer_links_title": "Acesso Rápido",
+    "footer_catalog": "Catálogo Completo (livros.hamally.store)",
+    "footer_apoio": "Área do Leitor / Acessar Meu Livro",
+    "footer_ofertas": "Opções de Compra",
+    "footer_modulos": "Grade de Módulos",
+    "footer_support_title": "Atendimento & Suporte",
+    "footer_copy": "© 2026 Hamally Editora • Todos os direitos reservados.",
+    "pix_modal_title": "Checkout Direto via Pix — Hamally Editora",
+    "pix_modal_title_mat": "Checkout Pix — Materiais Didáticos + Audiobook",
+    "pix_modal_sub": "Informe seu e-mail para gerar o QR Code Pix e liberar seu acesso imediato ao Leitor Online.",
+    "pix_email_label": "Seu melhor e-mail (para registro do acesso)",
+    "pix_email_placeholder": "seunome@exemplo.com",
+    "pix_generate_btn": "Gerar QR Code Pix",
+    "pix_generating": "Gerando cobrança Pix...",
+    "pix_scan_hint": "Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix abaixo:",
+    "pix_copy_btn": "Copiar Código Pix",
+    "pix_copied": "Código Pix copiado!",
+    "pix_waiting": "Aguardando confirmação do pagamento (verificando automaticamente a cada 5s)...",
+    "pix_paid_title": "Pagamento Confirmado!",
+    "pix_paid_desc": "Seu acesso ao Leitor Online Exclusivo já está liberado.",
+    "pix_access_btn": "Acessar Meu Livro Agora",
+    "pix_err_email": "Por favor, informe um e-mail válido.",
+    "pix_err_api": "Não foi possível gerar o Pix agora. Tente novamente em instantes.",
+    "pix_manual_key_label": "Chave Pix para Pagamento Direto:"
+  },
+  "en": {
+    "html_lang": "en-US",
+    "nav_ofertas": "Editions & Buy",
+    "nav_modulos": "Book Modules",
+    "nav_suporte": "Support",
+    "btn_area_leitor": "Reader Area / Access My Book",
+    "status_publicado": "PUBLISHED EDITION • AVAILABLE NOW",
+    "status_em_breve": "COMING SOON • PRE-RELEASE",
+    "autor_label": "Author",
+    "editora_label": "Publisher",
+    "audio_demo_title": "🎧 Listen to the Audiobook preview / presentation",
+    "cards_section_title": "Choose Your Edition Format",
+    "cards_section_sub": "Compare the active channels available and pick the best edition for your study.",
+    "price_from_prefix": "From",
+    "price_to_prefix": "Now",
+    "kdp_ebook_label": "Kindle Digital eBook",
+    "kdp_print_label": "Paperback Print Edition",
+    "kdp_select_badge": "AMAZON KDP SELECT EXCLUSIVITY (90 DAYS)",
+    "kdp_select_prefix": "Direct site sales and complete bundles unlock after the Amazon exclusivity window:",
+    "kdp_select_days_tpl": "{days} days remaining ({hh}:{mm}:{ss})",
+    "em_breve_btn": "Coming Soon",
+    "support_bar_title": "Already purchased on Hotmart or the Official Site?",
+    "support_bar_desc_rich": "Access the Exclusive Online Reader, support materials, and audiobook in the Reader Area.",
+    "support_bar_desc_clean": "Open the Exclusive Online Reader, technical updates, and reader support.",
+    "support_bar_btn": "Reader Area / Access My Book",
+    "chapters_title": "Modules & Chapters Overview",
+    "chapters_sub": "Complete structural breakdown extracted directly from the official edition.",
+    "module_prefix": "Module",
+    "chapters_empty": "Module structure is being updated.",
+    "footer_tagline": "Independent technical, scientific, and editorial publications crafted with editorial precision.",
+    "footer_links_title": "Quick Links",
+    "footer_catalog": "Full Catalog (livros.hamally.store)",
+    "footer_apoio": "Reader Area / Access My Book",
+    "footer_ofertas": "Purchase Options",
+    "footer_modulos": "Modules Grid",
+    "footer_support_title": "Contact & Support",
+    "footer_copy": "© 2026 Hamally Editora • All rights reserved.",
+    "pix_modal_title": "Direct Pix Checkout — Hamally Editora",
+    "pix_modal_title_mat": "Pix Checkout — Support Materials + Audiobook",
+    "pix_modal_sub": "Enter your email to generate the Pix QR Code and unlock instant Online Reader access.",
+    "pix_email_label": "Your email address (for access registration)",
+    "pix_email_placeholder": "you@example.com",
+    "pix_generate_btn": "Generate Pix QR Code",
+    "pix_generating": "Creating Pix charge...",
+    "pix_scan_hint": "Scan the QR Code with your banking app or copy the Pix Copia e Cola code below:",
+    "pix_copy_btn": "Copy Pix Code",
+    "pix_copied": "Pix code copied!",
+    "pix_waiting": "Waiting for payment confirmation (auto-checking every 5s)...",
+    "pix_paid_title": "Payment Confirmed!",
+    "pix_paid_desc": "Your access to the Exclusive Online Reader is now unlocked.",
+    "pix_access_btn": "Access My Book Now",
+    "pix_err_email": "Please enter a valid email address.",
+    "pix_err_api": "Could not create the Pix charge right now. Please try again shortly.",
+    "pix_manual_key_label": "Direct Pix Key:"
+  },
+  "es": {
+    "html_lang": "es-ES",
+    "nav_ofertas": "Ediciones y Compra",
+    "nav_modulos": "Módulos de la Obra",
+    "nav_suporte": "Soporte",
+    "btn_area_leitor": "Área del Lector / Acceder a Mi Libro",
+    "status_publicado": "EDICIÓN PUBLICADA • DISPONIBLE",
+    "status_em_breve": "PRÓXIMAMENTE • PRELANZAMIENTO",
+    "autor_label": "Autoría",
+    "editora_label": "Sello Editorial",
+    "audio_demo_title": "🎧 Escucha la presentación / muestra del Audiolibro",
+    "cards_section_title": "Elige tu Formato de Adquisición",
+    "cards_section_sub": "Compara los canales activos disponibles y elige la mejor edición para tu estudio.",
+    "price_from_prefix": "Antes",
+    "price_to_prefix": "Por",
+    "kdp_ebook_label": "eBook Digital Kindle",
+    "kdp_print_label": "Libro Impreso (Tapa Blanda)",
+    "kdp_select_badge": "EXCLUSIVIDAD AMAZON KDP SELECT (90 DÍAS)",
+    "kdp_select_prefix": "Ventas directas en el sitio y paquetes completos liberados tras el período de exclusividad Amazon:",
+    "kdp_select_days_tpl": "Faltan {days} días ({hh}:{mm}:{ss})",
+    "em_breve_btn": "Próximamente",
+    "support_bar_title": "¿Ya compraste en Hotmart o en el Sitio Oficial?",
+    "support_bar_desc_rich": "Accede al Lector Online Exclusivo, materiales didácticos y audiolibro en el Área del Lector.",
+    "support_bar_desc_clean": "Accede al Lector Online Exclusivo, actualizaciones y soporte al lector.",
+    "support_bar_btn": "Área del Lector / Acceder a Mi Libro",
+    "chapters_title": "Módulos y Capítulos de la Obra",
+    "chapters_sub": "Estructura completa extraída directamente del contenido oficial de la edición.",
+    "module_prefix": "Módulo",
+    "chapters_empty": "Estructura de módulos en actualización.",
+    "footer_tagline": "Publicaciones técnicas, científicas y editoriales independientes con rigor editorial.",
+    "footer_links_title": "Acceso Rápido",
+    "footer_catalog": "Catálogo Completo (livros.hamally.store)",
+    "footer_apoio": "Área del Lector / Acceder a Mi Libro",
+    "footer_ofertas": "Opciones de Compra",
+    "footer_modulos": "Grilla de Módulos",
+    "footer_support_title": "Atención y Soporte",
+    "footer_copy": "© 2026 Hamally Editora • Todos los derechos reservados.",
+    "pix_modal_title": "Checkout Directo vía Pix — Hamally Editora",
+    "pix_modal_title_mat": "Checkout Pix — Materiales Didácticos + Audiolibro",
+    "pix_modal_sub": "Ingresa tu correo para generar el código QR Pix y liberar el acceso inmediato al Lector Online.",
+    "pix_email_label": "Tu correo electrónico (para registro del acceso)",
+    "pix_email_placeholder": "tunombre@ejemplo.com",
+    "pix_generate_btn": "Generar QR Code Pix",
+    "pix_generating": "Generando cobro Pix...",
+    "pix_scan_hint": "Escanea el código QR en tu app bancaria o copia el código Pix abajo:",
+    "pix_copy_btn": "Copiar Código Pix",
+    "pix_copied": "¡Código Pix copiado!",
+    "pix_waiting": "Esperando confirmación de pago (verificando cada 5s)...",
+    "pix_paid_title": "¡Pago Confirmado!",
+    "pix_paid_desc": "Tu acceso al Lector Online Exclusivo ya está habilitado.",
+    "pix_access_btn": "Acceder a Mi Libro Ahora",
+    "pix_err_email": "Por favor, ingresa un correo electrónico válido.",
+    "pix_err_api": "No fue posible generar el Pix ahora. Intenta nuevamente en unos instantes.",
+    "pix_manual_key_label": "Clave Pix Directa:"
+  }
+};
+      const BOOK_DATA = {
+  "slug": "Manual-Tecnico-da-Cafeicultura-Moderna",
+  "r2Slug": "manual-tecnico-da-cafeicultura-moderna",
+  "author": "Willian Corrêa de Moraes",
+  "published": true,
+  "channels": {
+    "kdpEbook": true,
+    "kdpPrint": true,
+    "sitePix": true,
+    "hotmart": true,
+    "materialsStandalone": true
+  },
+  "kdpSelect": {
+    "enabled": false,
+    "publishDate": "2026-12-06"
+  },
+  "hasDidacticMaterial": true,
+  "hasAudiobook": true,
+  "portalUrl": "https://app.hamally.store",
+  "pixApiBase": "https://hamally-sistema.workers.dev",
+  "catalogUrl": "https://livros.hamally.store",
+  "languages": {
+    "pt": {
+      "cover": "./assets/capa_estatica_pt.png",
+      "fallbackCover": "./assets/capa_estatica_pt.png",
+      "demoAudio": "./assets/demo_pt.mp3",
+      "tag": "Engenharia Agronômica",
+      "title": "Manual Técnico da Cafeicultura Moderna",
+      "subtitle": "Protocolos de Alta Produtividade para Arábica, Conilon e Robusta com Sincronização Lunar, Automação IoT e Pós-Colheita",
+      "specs": "1ª Edição Técnica • 2026 • Formato 7.0\" × 10.0\" • 10 Módulos",
+      "synopsis": "O Manual Técnico da Cafeicultura Moderna substitui o manejo empírico por protocolos quantitativos auditáveis do viveiro à exportação. Reúne ecofisiologia comparada de Coffea arabica e Coffea canephora (Conilon e Robusta), nutrição de precisão, sincronização biofísica lunar, déficit hídrico controlado (RDI), automação IoT em campo, engenharia pós-colheita (Natural, CD, Honey e biorreatores anaeróbios), termodinâmica de torra, protocolos sensoriais SCA/CQI, custos CONAB/CEPEA, rastreabilidade EUDR desmatamento-zero e estratégia de hedge 33/33/34.",
+      "offers": {
+        "kdp": {
+          "badge": "EDIÇÃO ECONÔMICA • KINDLE",
+          "title": "Amazon Kindle (eBook)",
+          "originalPrice": "R$ 39,90",
+          "price": "R$ 29,90",
+          "priceNumeric": 29.9,
+          "buttonText": "Comprar eBook na Amazon KDP",
+          "buttonSecondaryText": "Comprar Livro Impresso (KDP)",
+          "priceSecondary": "143,00",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "https://www.amazon.com.br/dp/B0HTKF7FD5",
+          "checkoutSecondary": "https://www.amazon.com/dp/B0HTX8ZQGZ",
+          "items": [
+            "Leitura imediata do eBook digital no Kindle / App",
+            "Opção de livro físico impresso sob demanda pela Amazon"
+          ]
+        },
+        "hotmart": {
+          "badge": "COMPRA SEGURA • CARTÃO / BOLETO",
+          "title": "Hotmart (PDF + Garantia 7 Dias)",
+          "originalPrice": "R$ 60,80",
+          "price": "R$ 39,90",
+          "priceNumeric": 39.9,
+          "buttonText": "Comprar na Hotmart",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "https://pay.hotmart.com/N108635280E",
+          "checkoutSecondary": "",
+          "items": [
+            "eBook PDF completo em alta resolução",
+            "Pagamento via Cartão, Boleto ou Pix na Hotmart (garantia de 7 dias)",
+            "Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos (liberados após 7 dias)"
+          ]
+        },
+        "pix": {
+          "badge": "MAIS VENDIDO • MELHOR CUSTO-BENEFÍCIO",
+          "title": "Pix Direto (Pacote Completo)",
+          "originalPrice": "R$ 67,00",
+          "price": "R$ 49,99",
+          "priceNumeric": 49.99,
+          "buttonText": "Comprar no Site (Pix)",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "eBook PDF completo em alta resolução",
+            "Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos",
+            "Audiobook completo (Audiobook completo narrado em alta definição)",
+            "Liberação instantânea no Portal do Leitor"
+          ]
+        },
+        "materials": {
+          "badge": "COMPLEMENTO KINDLE • AVULSO",
+          "title": "Materiais Didáticos + Audiobook",
+          "originalPrice": "R$ 19,99",
+          "price": "R$ 14,90",
+          "priceNumeric": 14.9,
+          "buttonText": "Comprar Apenas os Materiais de Apoio",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "Materiais Didáticos / Apoio: Planilhas técnicas, calculadoras e checklists práticos",
+            "Audiobook completo (Audiobook completo narrado em alta definição)",
+            "Liberação imediata no Portal do Leitor (ideal para quem comprou no Kindle)"
+          ]
+        }
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Capítulo 1 — Fisiologia Comparada e Ecofisiologia de Coffea arabica, Coffea canephora (Conilon e Robusta)",
+          "topics": [
+            "1.1 Bases Genéticas, Citogenéticas e Morfoanatômicas: Tetraploidia (C. arabica) versus Diploidia Alógama (C. canephora Grupos Conilon e Robusta)",
+            "1.2 Arquitetura Radicular, Dimorfismo de Ramos (Ortotrópicos e Plagiotrópicos) e Dinâmica de Crescimento Vegetativo",
+            "1.3 Metabolismo Fotossintético C3, Condutância Estomática, Ponto de Compensação Luminosa e Respostas ao Déficit de Pressão de Vapor (DPV)",
+            "1.4 Zoneamento Agroclimático, Limiares Térmicos, Fotoperíodo Indutivo e Estresse Oxidativo por Altas e Baixas Temperaturas",
+            "1.5 Fenologia Reprodutiva (Escala de Pezzopane e BBCH), Indução Floral, Antese, Chumbinho, Granação e Partição de Fotoassimilados",
+            "1.6 Protocolo de Diagnóstico Ecofisiológico em Campo e Índices Bioclimáticos Operacionais"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Capítulo 2 — Implantação, Propagação Clonal, Viveiros Tecnificados e Nutrição Mineral de Precisão",
+          "topics": [
+            "2.1 Engenharia de Implantação: Sistematização Topográfica, Arruamento Nivelado, Subsolagem Profunda e Arranjos Espaciais de Plantio",
+            "2.2 Propagação Seminífera versus Propagação Clonal: Jardins Clonais Superadensados, Estaquia Ortotrópica, Miniestaquia e Embriogênese Somática",
+            "2.3 Engenharia de Viveiros Tecnificados: Substratos Estabilizados, Ambiência, Irrigação por Microaspersão, Poda de Raízes e Aclimatação (Rustificação)",
+            "2.4 Compatibilidade Genética em Policlones de C. canephora, Sincronia de Florescimento e Polinização Cruzada Dirigida",
+            "2.5 Química de Solos Tropicais: Calagem Profunda, Gessagem Subsuperficial, Fosfatagem Corretiva e Construção da Fertilidade do Perfil (0–60 cm)",
+            "2.6 Curvas de Acúmulo e Absorção Nutricional (Macro e Micronutrientes), Parcelamento Fenológico, Balanço de Massa e Diagnóstico Foliar (DRIS e Faixas de Suficiência)"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Capítulo 3 — Sincronização Lunar Aplicada à Cafeicultura: Fases Sinódicas, Dinâmica de Seiva, Poda, Plantio e Colheita",
+          "topics": [
+            "3.1 Fundamentos Biofísicos dos Ciclos Lunares na Fisiologia Vegetal: Ciclo Sinódico (29,53 dias), Ciclo Anomalístico (Perigeu/Apogeu) e Ciclo Trópico (Lunisticial)",
+            "3.2 Forças Gravitacionais de Maré, Potencial Matricial da Água no Solo, Pressão Radicular e Fluxo Xilemático/Floemático da Seiva",
+            "3.3 Fotomorfogênese Noturna: Luminosidade Lunar, Fitocromos (Pr / Pfr), Ritmos Circadianos Endógenos e Emissão de Raízes Finas",
+            "3.4 Protocolos Lunares para Estaquia, Enraizamento em Viveiro, Transplantio no Campo e Adubação Foliar/Via Solo",
+            "3.5 Manejo de Podas Técnicas (Recepa, Decote, Esqueletamento, Desbrota e Poda Programada de Ciclo) Sincronizadas pela Dinâmica da Seiva",
+            "3.6 Influência da Fase Lunar na Colheita, Teor de Sólidos Solúveis (°Brix), Densidade de Grãos e Cinética de Secagem Pós-Colheita"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Capítulo 4 — Manejo Hídrico, Irrigação Localizada, Fertirrigação e Controle de Déficit Hídrico",
+          "topics": [
+            "4.1 Relações Hídricas no Sistema Solo-Planta-Atmosfera (SPAC): Potencial Hídrico Foliar (Ψw), Curva de Retenção de Água no Solo (CRA) e Água Facilmente Disponível (AFD)",
+            "4.2 Evapotranspiração da Cultura (ETc), Equação de Penman-Monteith (FAO-56) e Coeficientes de Cultura (Kc e KL) para Arábica, Conilon e Robusta",
+            "4.3 Dimensionamento Hidráulico de Irrigação Localizada (Gotejamento Superficial e Subsuperficial): Perda de Carga, Coeficiente de Uniformidade de Christiansen (CUC) e Uniformidade de Distribuição (CUD)",
+            "4.4 Estratégias de Déficit Hídrico Controlado (RDI): Estresse Hídrico Programado no Pré-Florescimento para Uniformização da Antese e Concentração de Maturação",
+            "4.5 Engenharia de Fertirrigação: Injetores Venturi e Bombas Dosadoras, Compatibilidade Iônica, Condutividade Elétrica (CE), pH da Solução e Prevenção de Precipitados",
+            "4.6 Manutenção Preventiva de Malhas Hidráulicas: Cloração, Acidificação, Retrolavagem de Filtros de Areia/Disco e Desobstrução Química de Emissores"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Capítulo 5 — Arquitetura de Automação IoT no Campo: Sensores de Solo/Clima, Telemetria sem Fio, Malhas de Controle e Balanço Energético",
+          "topics": [
+            "5.1 Instrumentação Agrometeorológica e Edáfica: Sensores Capacitivos (FDR/TDR), Tensiômetros Eletrônicos, Sondas Multiparamétricas (CE, Temperatura, pH) e Dendrômetros",
+            "5.2 Redes de Sensores sem Fio (WSN) em Topografias Acidentadas e Sombreadas: Modulação de Espectro Espalhado, Orçamento de Enlace (Link Budget), Zona de Fresnel e Topologias Mesh/Estrela",
+            "5.3 Gateways de Borda (Edge Computing), Protocolos de Telemetria Leve (MQTT, CoAP, Modbus RTU/RS-485) e Tolerância a Falhas Offline",
+            "5.4 Malhas de Controle Fechado (PID e Lógica Fuzzy) para Acionamento Autônomo de Válvulas Solenoides, Bombas com Inversor de Frequência e Dosadores de Fertirrigação",
+            "5.5 Dimensionamento de Microrredes Fotovoltaicas Off-Grid para Nós Sensores e Estações de Bombeamento: Balanço Energético, Autonomia de Baterias e Proteção contra Surtos Atmosféricos (DPS)",
+            "5.6 Segurança Física, Calibração Gravimétrica de Sensores de Umidade e Arquitetura de Armazenamento de Séries Temporais (Time-Series Database)"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Capítulo 6 — Manejo Integrado de Pragas, Doenças e Bioestimulação Fisiológica de Baixo Impacto",
+          "topics": [
+            "6.1 Epidemiologia e Níveis de Dano Econômico (NDE) das Principais Pragas: Broca-do-Café (Hypothenemus hampei), Bicho-Mineiro (Leucoptera coffeella), Ácaros e Cochonilhas",
+            "6.2 Etiologia e Modelagem Climática de Doenças Fúngicas e Bacterianas: Ferrugem (Hemileia vastatrix), Cercosporiose, Phoma, Mancha-Manteigosa e Nematoides (Meloidogyne spp.)",
+            "6.3 Amostragem Sistemática por Talhão, Monitoramento por Armadilhas Semioquímicas e Índices de Infestação Georreferenciados",
+            "6.4 Controle Biológico Aplicado e Conservativo: Fungos Entomopatogênicos (Beauveria bassiana, Metarhizium anisopliae), Bacillus spp., Trichoderma spp. e Parasitoides",
+            "6.5 Caldas Fitoprotetoras Clássicas (Bordalesa, Viçosa e Sulfocálcica), Indutores de Resistência Sistêmica Adquirida (RSA) e Bioestimulação com Aminoácidos, Extratos Algáceos e Ácidos Húmicos/Fúlvicos",
+            "6.6 Tecnologia de Aplicação: Espectro de Gotas (DMV), Volume de Calda Baseado no Índice de Área Foliar (TRV), Condições Psicrométricas Limites e Prevenção de Deriva"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Capítulo 7 — Maturação Fisiológica, Ponto Ótimo de Colheita Seletiva e Mecanizada",
+          "topics": [
+            "7.1 Bioquímica da Maturação do Fruto: Evolução de Açúcares Redutores e Não Redutores, Ácidos Clorogênicos, Trigonelina, Cafeína, Lipídios e Compostos Voláteis Precursores",
+            "7.2 Cinética da Força de Desprendimento Físico do Pedúnculo (FDF) em Frutos Verdes e Cerejas e Índices de Maturação Ótima (°Brix, Relação °Brix/Acidez e Colorimetria CIELAB)",
+            "7.3 Planejamento Operacional de Colheita: Estimativa de Safra por Amostragem Estratificada, Mapeamento de Maturação e Escalonamento de Talhões por Ciclo (Precoce, Médio e Tardio)",
+            "7.4 Modalidades de Colheita: Derriça Manual Seletiva no Pano, Colheita Semimecanizada (Derriçadores Portáteis e Tratorizados) e Colhedoras Automotrizes",
+            "7.5 Cinética de Vibração Mecânica: Calibração de Frequência (Hz), Amplitude de Oscilação de Varetas e Velocidade de Deslocamento para Colheita Seletiva de Cerejas com Mínimo Dano Foliar",
+            "7.6 Logística de Pós-Colheita Imediata: Tempo Máximo de Espera entre Derriça e Recepção, Controle de Temperatura da Massa de Frutos e Prevenção de Fermentações Indesejadas no Campo"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Capítulo 8 — Engenharia Pós-Colheita: Via Seca, Via Úmida, Fermentação Controlada e Secagem de Precisão",
+          "topics": [
+            "8.1 Engenharia da Unidade de Beneficiamento Úmido: Recepção na Moega, Abanação, Lavador Hidráulico de Fluxo Contínuo e Separação Densimétrica (Boia vs. Cereja/Verde)",
+            "8.2 Processamentos Clássicos e Híbridos: Via Seca (Natural), Descascado (CD), Despolpado (Washed) e Desmucilado Mecânico/Semilavado (Honey: Yellow, Red e Black)",
+            "8.3 Biotecnologia da Fermentação Controlada: Microbiologia Indígena vs. Culturas Iniciadoras (Leveduras e Bactérias Láticas), Biorreatores Aeróbios e Anaeróbios, Maceração Carbônica e Monitoramento de pH, °Brix e Temperatura",
+            "8.4 Termodinâmica e Psicrometria da Secagem do Café: Curvas de Dessorção, Água Livre vs. Água Ligada, Taxa de Secagem e Limites Térmicos da Massa de Grãos (≤ 40 °C para Cafés Especiais)",
+            "8.5 Infraestrutura de Secagem: Terreiros Pavimentados, Terreiros Suspensos, Estufas Agrícolas com Exaustão e Secadores Mecânicos (Rotativos, Verticais de Fluxo Cruzado/Concorrente e Camada Fixa com Inversão de Fluxo)",
+            "8.6 Repouso Estabilizador em Tulhas de Madeira/Silos Ventilados, Equilíbrio Higroscópico (11,0% a 11,5% b.u.), Atividade de Água (aw < 0,60) e Beneficiamento Seco"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Capítulo 9 — Classificação Física, Análise Sensorial (Protocolo SCA/CQI), Torra Técnica e Rastreabilidade",
+          "topics": [
+            "9.1 Classificação Física Oficial (COB e Padrões Internacionais Green Coffee): Tabela de Defeitos Intrínsecos (Tipo 1) e Extrínsecos (Tipo 2), Equivalência de Pontos, Peneiras Granulométricas (Chato e Moca), Cor e Aspecto",
+            "9.2 Física e Química da Torra de Amostra e Torra Comercial: Transferência de Calor (Condução, Convecção e Radiação), Reações de Maillard, Degradação de Strecker, Caramelização, Pirólise, First Crack e Development Time Ratio (DTR)",
+            "9.3 Protocolos Internacionais de Análise Sensorial: Metodologia para Coffea arabica (Specialty Coffee) e Protocolo Específico para Coffea canephora (Fine Robusta / Conilon Especial)",
+            "9.4 Atributos Sensoriais Quantitativos e Qualitativos: Fragrância/Aroma, Sabor, Finalização, Acidez, Corpo, Equilíbrio, Doçura, Uniformidade, Xícara Limpa e Calibração de Painel de Provadores",
+            "9.5 Embalagens de Alta Barreira (Herméticas a Oxigênio e Umidade), Armazenamento Climatizado de Café Verde e Preservação do Potencial Sensorial na Exportação",
+            "9.6 Arquitetura de Rastreabilidade de Lote (Do Talhão à Xícara): Identificação Unívoca, Registro de Variáveis de Campo/Pós-Colheita e Laudos Técnicos Auditáveis"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Capítulo 10 — Gestão Econômica, Custos de Produção por Hectare, Certificações e Comercialização Global",
+          "topics": [
+            "10.1 Estrutura de Custos na Cafeicultura segundo a Metodologia CONAB/CEPEA: Custo Operacional Efetivo (COE), Custo Operacional Total (COT) e Custo Total (CT) por Hectare e por Saca Beneficiada (60 kg)",
+            "10.2 Modelagem de Viabilidade Financeira de Lavouras Perenes: Fluxo de Caixa Descontado (15–20 anos), Valor Presente Líquido (VPL), Taxa Interna de Retorno (TIR), Payback Descontado e Custo da Bienalidade",
+            "10.3 Indicadores de Eficiência Operacional e Produtividade: Sacas/ha, Rendimento de Coco/Cereja para Café Beneficiado (Renda), Produtividade da Mão de Obra e Custo Hora-Máquina",
+            "10.4 Certificações Socioambientais, Rastreabilidade Desmatamento-Zero e Créditos de Carbono: Requisitos de Conformidade, Balanço de Gases de Efeito Estufa (GEE) e Sequestro de Carbono no Solo e Biomassa",
+            "10.5 Dinâmica de Formação de Preços no Mercado Internacional: Bolsas de Futuros (Contratos Arábica e Robusta), Diferenciais Físicos (Basis), Câmbio e Análise de Volatilidade",
+            "10.6 Estratégias de Hedge e Comercialização: Contratos a Termo (CPR Física e Financeira), Mercado Futuro, Travas com Opções (Put / Call), Barter de Insumos e Venda Direta de Microlotes (Direct Trade)"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "cover": "./assets/capa_estatica_en.png",
+      "fallbackCover": "./assets/capa_estatica_pt.png",
+      "demoAudio": "",
+      "tag": "Agronomic Engineering",
+      "title": "Modern Coffee Cultivation: Technical Manual",
+      "subtitle": "High-Productivity Protocols for Arabica, Conilon, and Robusta with Lunar Synchronization, IoT Automation, and Post-Harvest Engineering",
+      "specs": "1st Technical Edition • 2026 • Format 7.0\" × 10.0\" • 10 Modules",
+      "synopsis": "Modern Coffee Cultivation: Technical Manual replaces empirical farming with auditable quantitative protocols from nursery to global export. Integrates comparative ecophysiology of Coffea arabica and Coffea canephora (Conilon and Robusta), precision nutrition, lunar synchronization, Regulated Deficit Irrigation (RDI), field IoT automation, post-harvest engineering (Natural, Pulped Natural, Honey, anaerobic bioreactors), roast thermodynamics, SCA/CQI cupping protocols, CONAB/CEPEA cost modeling, EUDR zero-deforestation traceability, and 33/33/34 hedging.",
+      "offers": {
+        "kdp": {
+          "badge": "ECONOMY EDITION • KINDLE",
+          "title": "Amazon Kindle (eBook)",
+          "originalPrice": "",
+          "price": "US$ 9,99",
+          "priceNumeric": 9.99,
+          "buttonText": "Buy eBook on Amazon KDP",
+          "buttonSecondaryText": "Buy Paperback Book (KDP)",
+          "priceSecondary": "$24.99",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "https://www.amazon.com/dp/B0HTKGFB16",
+          "checkoutSecondary": "https://www.amazon.com/dp/B0HTZ9NXZP",
+          "items": [
+            "Instant Kindle eBook reading on any device",
+            "Print-on-demand paperback option via Amazon"
+          ]
+        },
+        "hotmart": {
+          "badge": "SECURE CHECKOUT • CARD",
+          "title": "Hotmart (PDF Edition)",
+          "originalPrice": "US$ 19.90",
+          "price": "US$ 8,99",
+          "priceNumeric": 8.99,
+          "buttonText": "Buy on Hotmart",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "https://pay.hotmart.com/E108639786M",
+          "checkoutSecondary": "",
+          "items": [
+            "Complete high-resolution PDF eBook",
+            "Card / international checkout via Hotmart (7-day guarantee)",
+            "Support Materials: Technical spreadsheets, calculators, and checklists (unlocked after 7 days)"
+          ]
+        },
+        "pix": {
+          "badge": "BEST VALUE • MOST POPULAR",
+          "title": "Direct Checkout (Complete Bundle)",
+          "originalPrice": "R$ 67,00",
+          "price": "R$ 49,99",
+          "priceNumeric": 49.99,
+          "buttonText": "Buy on Site (Pix)",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "Complete high-resolution PDF eBook",
+            "Support Materials: Technical spreadsheets, calculators, and checklists",
+            "Full Audiobook (Full high-definition narrated audiobook)",
+            "Instant activation on Reader Portal"
+          ]
+        },
+        "materials": {
+          "badge": "KINDLE ADD-ON • STANDALONE",
+          "title": "Support Materials + Audiobook",
+          "originalPrice": "R$ 19,99",
+          "price": "R$ 14,99",
+          "priceNumeric": 14.99,
+          "buttonText": "Buy Only Support Materials",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "Support Materials: Technical spreadsheets, calculators, and checklists",
+            "Full Audiobook (Full high-definition narrated audiobook)",
+            "Instant access on Reader Portal (ideal for Kindle buyers)"
+          ]
+        }
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Chapter 1 — Comparative Physiology and Ecophysiology of Coffea arabica, Coffea canephora (Conilon and Robusta)",
+          "topics": [
+            "1.1 Genetic, Cytogenetic, and Morphoanatomical Bases: Tetraploidy (C. arabica) versus Allogamous Diploidy (C. canephora Conilon and Robusta Groups)",
+            "1.2 Root Architecture, Branch Dimorphism (Orthotropic and Plagiotropic), and Vegetative Growth Dynamics",
+            "1.3 C3 Photosynthetic Metabolism, Stomatal Conductance, Light Compensation Point, and Responses to Vapor Pressure Deficit (VPD)",
+            "1.4 Agroclimatic Zoning, Thermal Thresholds, Inductive Photoperiod, and Oxidative Stress from High and Low Temperatures",
+            "1.5 Reproductive Phenology (Pezzopane and BBCH Scales), Floral Induction, Anthesis, Pinhead, Bean Filling, and Photoassimilate Partitioning",
+            "1.6 Field Ecophysiological Diagnostic Protocol and Operational Bioclimatic Indices"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Chapter 2 — Establishment, Clonal Propagation, Technified Nurseries, and Precision Mineral Nutrition",
+          "topics": [
+            "2.1 Establishment Engineering: Topographic Systematization, Contour Row Layout, Deep Subsoiling, and Spatial Planting Arrangements",
+            "2.2 Seed Propagation versus Clonal Propagation: Super-Dense Clonal Gardens, Orthotropic Cuttings, Mini-Cuttings, and Somatic Embryogenesis",
+            "2.3 Engineering of Technified Nurseries: Stabilized Substrates, Protected Environment, Micro-Sprinkler Irrigation, Root Pruning, and Acclimation (Hardening-Off)",
+            "2.4 Genetic Compatibility in C. canephora Polyclones, Flowering Synchrony, and Directed Cross-Pollination",
+            "2.5 Tropical Soil Chemistry: Deep Liming, Subsurface Gypsum Application, Corrective Phosphating, and Fertility Construction in the (0–60 cm) Profile",
+            "2.6 Nutrient Accumulation and Uptake Curves (Macro and Micronutrients), Phenological Split Application, Mass Balance, and Leaf Diagnosis (DRIS and Sufficiency Ranges)"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Chapter 3 — Lunar Synchronization Applied to Coffee Farming: Synodic Phases, Sap Dynamics, Pruning, Planting, and Harvesting",
+          "topics": [
+            "3.1 Biophysical Foundations of Lunar Cycles in Plant Physiology: Synodic Cycle (29.53 days), Anomalistic Cycle (Perigee/Apogee), and Tropical (Lunistice) Cycle",
+            "3.2 Tidal Gravitational Forces, Soil Water Matric Potential, Root Pressure, and Xylem/Phloem Sap Flow",
+            "3.3 Nocturnal Photomorphogenesis: Lunar Luminosity, Phytochromes (Pr / Pfr), Endogenous Circadian Rhythms, and Fine Root Emission",
+            "3.4 Lunar Protocols for Cuttings, Nursery Rooting, Field Transplanting, and Foliar/Soil Fertilization",
+            "3.5 Management of Technical Pruning (Stumping, Topping, Skeletonizing, Desuckering, and Programmed Cycle Pruning) Synchronized by Sap Dynamics",
+            "3.6 Influence of Lunar Phase on Harvesting, Soluble Solids Content (°Brix), Bean Density, and Post-Harvest Drying Kinetics"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Chapter 4 — Water Management, Localized Irrigation, Fertigation, and Water Deficit Control",
+          "topics": [
+            "4.1 Water Relations in the Soil-Plant-Atmosphere Continuum (SPAC): Leaf Water Potential (Ψw), Soil Water Retention Curve (SWRC), and Readily Available Water (RAW)",
+            "4.2 Crop Evapotranspiration (ETc), Penman-Monteith Equation (FAO-56), and Crop (Kc) and Localization (KL) Coefficients for Arabica, Conilon, and Robusta",
+            "4.3 Hydraulic Design of Localized Irrigation (Surface and Subsurface Drip): Head Loss, Christiansen's Uniformity Coefficient (CUC), and Distribution Uniformity (CUD)",
+            "4.4 Regulated Deficit Irrigation (RDI) Strategies: Programmed Pre-Flowering Water Stress for Anthesis Synchronization and Ripening Concentration",
+            "4.5 Fertigation Engineering: Venturi Injectors and Dosing Pumps, Ionic Compatibility, Electrical Conductivity (EC), Solution pH, and Precipitate Prevention",
+            "4.6 Preventive Maintenance of Hydraulic Networks: Chlorination, Acidification, Sand/Disc Filter Backwashing, and Chemical Emitter Unclogging"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Chapter 5 — Field IoT Automation Architecture: Soil/Weather Sensors, Wireless Telemetry, Control Loops, and Energy Balance",
+          "topics": [
+            "5.1 Agrometeorological and Edaphic Instrumentation: Capacitive Sensors (FDR/TDR), Electronic Tensiometers, Multiparameter Probes (EC, Temperature, pH), and Dendrometers",
+            "5.2 Wireless Sensor Networks (WSN) in Rugged and Shaded Topographies: Spread-Spectrum Modulation, Link Budget, Fresnel Zone, and Mesh/Star Topologies",
+            "5.3 Edge Gateways (Edge Computing), Lightweight Telemetry Protocols (MQTT, CoAP, Modbus RTU/RS-485), and Offline Fault Tolerance",
+            "5.4 Closed-Loop Control (PID and Fuzzy Logic) for Autonomous Actuation of Solenoid Valves, VFD Pumps, and Fertigation Dosers",
+            "5.5 Sizing Off-Grid Photovoltaic Microgrids for Sensor Nodes and Pumping Stations: Energy Balance, Battery Autonomy, and Surge Protection (SPD)",
+            "5.6 Physical Security, Gravimetric Calibration of Moisture Sensors, and Time-Series Database Architecture"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Chapter 6 — Integrated Pest, Disease, and Low-Impact Physiological Biostimulation Management",
+          "topics": [
+            "6.1 Epidemiology and Economic Injury Levels (EIL) of Major Pests: Coffee Berry Borer (Hypothenemus hampei), Coffee Leaf Miner (Leucoptera coffeella), Mites, and Mealybugs",
+            "6.2 Etiology and Climatic Modeling of Fungal and Bacterial Diseases: Coffee Leaf Rust (Hemileia vastatrix), Cercospora Leaf Spot, Phoma, Bacterial Halo Blight, and Nematodes (Meloidogyne spp.)",
+            "6.3 Systematic Plot Sampling, Semiochemical Trap Monitoring, and Georeferenced Infestation Indices",
+            "6.4 Applied and Conservation Biological Control: Entomopathogenic Fungi (Beauveria bassiana, Metarhizium anisopliae), Bacillus spp., Trichoderma spp., and Parasitoids",
+            "6.5 Classic Phytoprotective Mixtures (Bordeaux, Viçosa, and Lime-Sulfur), Systemic Acquired Resistance (SAR) Inducers, and Biostimulation with Amino Acids, Seaweed Extracts, and Humic/Fulvic Acids",
+            "6.6 Application Technology: Droplet Spectrum (VMD), Spray Volume Based on Leaf Area Index (TRV), Psychrometric Thresholds, and Drift Prevention"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Chapter 7 — Physiological Ripening, Optimal Harvest Timing, and Selective and Mechanized Harvesting",
+          "topics": [
+            "7.1 Fruit Ripening Biochemistry: Evolution of Reducing and Non-Reducing Sugars, Chlorogenic Acids, Trigonelline, Caffeine, Lipids, and Volatile Precursor Compounds",
+            "7.2 Kinetics of Peduncle Fruit Detachment Force (FDF) in Green and Cherry Fruits and Optimal Ripeness Indices (°Brix, °Brix/Acidity Ratio, and CIELAB Colorimetry)",
+            "7.3 Operational Harvest Planning: Crop Forecasting by Stratified Sampling, Ripening Mapping, and Plot Scheduling by Cycle (Early, Medium, and Late)",
+            "7.4 Harvesting Modalities: Selective Hand Stripping onto Cloth, Semi-Mechanized Harvesting (Handheld and Tractor-Mounted Shakers), and Self-Propelled Harvesters",
+            "7.5 Mechanical Vibration Kinetics: Calibration of Frequency (Hz), Rod Oscillation Amplitude, and Travel Speed for Selective Cherry Harvesting with Minimum Foliar Damage",
+            "7.6 Immediate Post-Harvest Logistics: Maximum Waiting Time Between Stripping and Reception, Fruit Mass Temperature Control, and Prevention of Unwanted Field Fermentation"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Chapter 8 — Post-Harvest Engineering: Dry Process, Wet Process, Controlled Fermentation, and Precision Drying",
+          "topics": [
+            "8.1 Wet Processing Unit Engineering: Hopper Reception, Air Aspiration, Continuous-Flow Hydraulic Washer, and Densimetric Separation (Floater vs. Cherry/Green)",
+            "8.2 Classical and Hybrid Processing Methods: Dry Process (Natural), Pulped Natural (CD), Washed, and Mechanical Demucilaged / Semi-Washed (Honey: Yellow, Red, and Black)",
+            "8.3 Controlled Fermentation Biotechnology: Indigenous Microbiology vs. Starter Cultures (Yeasts and Lactic Acid Bacteria), Aerobic and Anaerobic Bioreactors, Carbonic Maceration, and Monitoring of pH, °Brix, and Temperature",
+            "8.4 Thermodynamics and Psychrometrics of Coffee Drying: Desorption Curves, Free Water vs. Bound Water, Drying Rate, and Thermal Limits of the Bean Mass (≤ 40 °C for Specialty Coffees)",
+            "8.5 Drying Infrastructure: Paved Patios, Raised Beds, Agricultural Greenhouses with Exhaust Fans, and Mechanical Dryers (Rotary, Cross/Concurrent-Flow Vertical, and Fixed-Bed with Airflow Reversal)",
+            "8.6 Stabilizing Rest in Wooden Bins / Ventilated Silos, Hygroscopic Equilibrium (11.0% to 11.5% w.b.), Water Activity (aw < 0.60), and Dry Milling"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Chapter 9 — Physical Grading, Sensory Analysis (SCA/CQI Protocol), Technical Roasting, and Traceability",
+          "topics": [
+            "9.1 Official Physical Grading (COB and International Green Coffee Standards): Table of Intrinsic (Category 1) and Extrinsic (Category 2) Defects, Point Equivalences, Screen Sizing (Flat and Peaberry), Color, and Aspect",
+            "9.2 Physics and Chemistry of Sample Roasting and Commercial Roasting: Heat Transfer (Conduction, Convection, and Radiation), Maillard Reactions, Strecker Degradation, Caramelization, Pyrolysis, First Crack, and Development Time Ratio (DTR)",
+            "9.3 International Sensory Analysis Protocols: Methodology for Coffea arabica (Specialty Coffee) and Specific Protocol for Coffea canephora (Fine Robusta / Specialty Conilon)",
+            "9.4 Quantitative and Qualitative Sensory Attributes: Fragrance/Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Sweetness, Uniformity, Clean Cup, and Cupping Panel Calibration",
+            "9.5 High-Barrier Packaging (Hermetic to Oxygen and Moisture), Climate-Controlled Green Coffee Storage, and Preservation of Sensory Potential During Export",
+            "9.6 Lot Traceability Architecture (From Plot to Cup): Unique Identification, Field/Post-Harvest Variable Logging, and Auditable Technical Reports"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Chapter 10 — Economic Management, Production Costs per Hectare, Certifications, and Global Commercialization",
+          "topics": [
+            "10.1 Coffee Production Cost Structure Under the CONAB/CEPEA Methodology: Effective Operating Cost (EOC/COE), Total Operating Cost (TOC/COT), and Total Cost (TC/CT) per Hectare and per Milled Bag (60 kg)",
+            "10.2 Financial Feasibility Modeling for Perennial Plantations: Discounted Cash Flow (15–20 Years), Net Present Value (NPV), Internal Rate of Return (IRR), Discounted Payback, and the Cost of Biennial Bearing",
+            "10.3 Operational Efficiency and Productivity Indicators: Bags/ha, Dry-Cherry/Pod-to-Green Milling Yield (Renda), Labor Productivity, and Machine-Hour Cost",
+            "10.4 Socio-Environmental Certifications, Deforestation-Free Traceability, and Carbon Credits: Compliance Requirements, Greenhouse Gas (GHG) Balance, and Soil and Biomass Carbon Sequestration",
+            "10.5 Price Formation Dynamics in International Markets: Futures Exchanges (Arabica and Robusta Contracts), Physical Differentials (Basis), Foreign Exchange, and Volatility Analysis",
+            "10.6 Hedging and Commercialization Strategies: Forward Contracts (Physical and Financial CPR), Futures Market, Option Collars (Put / Call), Input Barter, and Direct Trade of Microlots"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "cover": "./assets/capa_estatica_es.png",
+      "fallbackCover": "./assets/capa_estatica_pt.png",
+      "demoAudio": "",
+      "tag": "Ingeniería Agronómica",
+      "title": "Manual Técnico de la Caficultura Moderna",
+      "subtitle": "Protocolos de Alta Productividad para Arábica, Conilon y Robusta con Sincronización Lunar, Automatización IoT y Gestión Pos-Cosecha",
+      "specs": "1ª Edición Técnica • 2026 • Formato 7.0\" × 10.0\" • 10 Módulos",
+      "synopsis": "El Manual Técnico de la Caficultura Moderna sustituye el manejo empírico por protocolos cuantitativos auditables desde el vivero hasta la exportación. Integra ecofisiología comparada de Coffea arabica y Coffea canephora (Conilon y Robusta), nutrición de precisión, sincronización lunar, déficit hídrico controlado (RDI), automatización IoT en campo, ingeniería pos-cosecha (Natural, Cereza Descascado, Honey y biorreactores anaerobios), termodinámica del tueste, catación SCA/CQI, estructura de costos, trazabilidad EUDR cero deforestación y cobertura 33/33/34.",
+      "offers": {
+        "kdp": {
+          "badge": "EDICIÓN ECONÓMICA • KINDLE",
+          "title": "Amazon Kindle (eBook)",
+          "originalPrice": "US$   19,90",
+          "price": "US$ 8,99",
+          "priceNumeric": 8.99,
+          "buttonText": "Comprar eBook en Amazon KDP",
+          "buttonSecondaryText": "Comprar Libro Impreso (KDP)",
+          "priceSecondary": "$24.99",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "",
+          "checkoutSecondary": "",
+          "items": [
+            "Lectura inmediata del eBook digital en Kindle / App",
+            "Opción de libro físico impreso bajo demanda en Amazon"
+          ]
+        },
+        "hotmart": {
+          "badge": "COMPRA SEGURA • TARJETA",
+          "title": "Hotmart (Edición PDF)",
+          "originalPrice": "US$ 19.90",
+          "price": "US$ 8,99",
+          "priceNumeric": 8.99,
+          "buttonText": "Comprar en Hotmart",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "https://pay.hotmart.com/I108639843X",
+          "checkoutSecondary": "",
+          "items": [
+            "eBook PDF completo en alta resolución",
+            "Pago con tarjeta vía Hotmart (garantía de 7 días)",
+            "Materiales Didácticos: Hojas de cálculo técnicas, calculadoras y listas prácticas (liberados tras 7 días)"
+          ]
+        },
+        "pix": {
+          "badge": "MÁS VENDIDO • MEJOR VALOR",
+          "title": "Pago Directo (Paquete Completo)",
+          "originalPrice": "R$ 67,00",
+          "price": "R$ 49,99",
+          "priceNumeric": 49.99,
+          "buttonText": "Comprar en el Sitio (Pix)",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "eBook PDF completo en alta resolución",
+            "Materiales Didácticos: Hojas de cálculo técnicas, calculadoras y listas prácticas",
+            "Audiolibro completo (Audiolibro completo narrado en alta definición)",
+            "Activación instantánea en el Portal del Lector"
+          ]
+        },
+        "materials": {
+          "badge": "COMPLEMENTO KINDLE • INDIVIDUAL",
+          "title": "Materiales Didácticos + Audiolibro",
+          "originalPrice": "R$ 19,99",
+          "price": "R$ 14,99",
+          "priceNumeric": 14.99,
+          "buttonText": "Comprar Solo los Materiales de Apoyo",
+          "buttonSecondaryText": "",
+          "priceSecondary": "",
+          "originalPriceSecondary": "",
+          "checkoutTarget": "pagamentos@hamally.store",
+          "checkoutSecondary": "",
+          "items": [
+            "Materiales Didácticos: Hojas de cálculo técnicas, calculadoras y listas prácticas",
+            "Audiolibro completo (Audiolibro completo narrado en alta definición)",
+            "Acceso inmediato en el Portal del Lector (ideal para lectores Kindle)"
+          ]
+        }
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Capítulo 1 — Fisiología Comparada y Ecofisiología de Coffea arabica, Coffea canephora (Conilon y Robusta)",
+          "topics": [
+            "1.1 Bases Genéticas, Citogenéticas y Morfoanatómicas: Tetraploidía (C. arabica) versus Diploidía Alógama (C. canephora Grupos Conilon y Robusta)",
+            "1.2 Arquitectura Radicular, Dimorfismo de Ramas (Ortotrópicas y Plagiotrópicas) y Dinámica de Crecimiento Vegetativo",
+            "1.3 Metabolismo Fotosintético C3, Conductancia Estomática, Punto de Compensación Lumínica y Respuestas al Déficit de Presión de Vapor (DPV)",
+            "1.4 Zonificación Agroclimática, Umbrales Térmicos, Fotoperíodo Inductivo y Estrés Oxidativo por Altas y Bajas Temperaturas",
+            "1.5 Fenología Reproductiva (Escala de Pezzopane y BBCH), Inducción Floral, Antesis, Granito (\"Chumbinho\"), Llenado y Partición de Fotoasimilados",
+            "1.6 Protocolo de Diagnóstico Ecofisiológico en Campo e Índices Bioclimáticos Operativos"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Capítulo 2 — Implantación, Propagación Clonal, Viveros Tecnificados y Nutrición Mineral de Precisión",
+          "topics": [
+            "2.1 Ingeniería de Implantación: Sistematización Topográfica, Trazado en Curvas de Nivel, Subsolado Profundo y Arreglos Espaciales de Plantación",
+            "2.2 Propagación Seminífera versus Propagación Clonal: Jardines Clonales Superdensificados, Estaquillado Ortotrópico, Miniestaquillado y Embriogénesis Somática",
+            "2.3 Ingeniería de Viveros Tecnificados: Sustratos Estabilizados, Ambiente Controlado, Riego por Microaspersión, Poda de Raíces y Aclimatación (Rustificación)",
+            "2.4 Compatibilidad Genética en Policlones de C. canephora, Sincronía de Floración y Polinización Cruzada Dirigida",
+            "2.5 Química de Suelos Tropicales: Encalado Profundo, Enyesado Subsuperficial, Fosfatación Correctiva y Construcción de la Fertilidad del Perfil (0–60 cm)",
+            "2.6 Curvas de Acumulación y Absorción Nutricional (Macro y Micronutrientes), Fraccionamiento Fenológico, Balance de Masa y Diagnóstico Foliar (DRIS y Rangos de Suficiencia)"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Capítulo 3 — Sincronización Lunar Aplicada a la Caficultura: Fases Sinódicas, Dinámica de Savia, Poda, Plantación y Cosecha",
+          "topics": [
+            "3.1 Fundamentos Biofísicos de los Ciclos Lunares en la Fisiología Vegetal: Ciclo Sinódico (29,53 días), Ciclo Anomalístico (Perigeo/Apogeo) y Ciclo Trópico (Lunisticial)",
+            "3.2 Fuerzas Gravitacionales de Marea, Potencial Matricial del Agua en el Suelo, Presión Radicular y Flujo Xilemático/Floemático de la Savia",
+            "3.3 Fotomorfogénesis Nocturna: Luminosidad Lunar, Fitocromos (Pr / Pfr), Ritmos Circadianos Endógenos y Emisión de Raíces Finas",
+            "3.4 Protocolos Lunares para Estaquillado, Enraizamiento en Vivero, Trasplante en Campo y Fertilización Foliar/Vía Suelo",
+            "3.5 Manejo de Podas Técnicas (Recepe, Descope, Esqueletamiento, Desbrote y Poda Programada de Ciclo) Sincronizadas por la Dinámica de la Savia",
+            "3.6 Influencia de la Fase Lunar en la Cosecha, Contenido de Sólidos Solubles (°Brix), Densidad de Granos y Cinética de Secado Poscosecha"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Capítulo 4 — Manejo Hídrico, Riego Localizado, Fertirrigación y Control del Déficit Hídrico",
+          "topics": [
+            "4.1 Relaciones Hídricas en el Sistema Suelo-Planta-Atmósfera (SPAC): Potencial Hídrico Foliar (Ψw), Curva de Retención de Agua en el Suelo (CRA) y Agua Fácilmente Disponible (AFD)",
+            "4.2 Evapotranspiración del Cultivo (ETc), Ecuación de Penman-Monteith (FAO-56) y Coeficientes de Cultivo (Kc y KL) para Arábica, Conilon y Robusta",
+            "4.3 Dimensionamiento Hidráulico del Riego Localizado (Goteo Superficial y Subsuperficial): Pérdida de Carga, Coeficiente de Uniformidad de Christiansen (CUC) y Uniformidad de Distribución (CUD)",
+            "4.4 Estrategias de Déficit Hídrico Controlado (RDI): Estrés Hídrico Programado en la Prefloración para Uniformización de la Antesis y Concentración de la Maduración",
+            "4.5 Ingeniería de Fertirrigación: Inyectores Venturi y Bombas Dosificadoras, Compatibilidad Iónica, Conductividad Eléctrica (CE), pH de la Solución y Prevención de Precipitados",
+            "4.6 Mantenimiento Preventivo de Mallas Hidráulicas: Cloración, Acidificación, Retrolavado de Filtros de Arena/Disco y Desobstrucción Química de Emisores"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Capítulo 5 — Arquitectura de Automatización IoT en el Campo: Sensores de Suelo/Clima, Telemetría Inalámbrica, Lazos de Control y Balance Energético",
+          "topics": [
+            "5.1 Instrumentación Agrometeorológica y Edáfica: Sensores Capacitivos (FDR/TDR), Tensiómetros Electrónicos, Sondas Multiparamétricas (CE, Temperatura, pH) y Dendrómetros",
+            "5.2 Redes de Sensores Inalámbricos (WSN) en Topografías Accidentadas y Sombreadas: Modulación de Espectro Ensanchado, Presupuesto de Enlace (Link Budget), Zona de Fresnel y Topologías Mesh/Estrella",
+            "5.3 Gateways de Borde (Edge Computing), Protocolos de Telemetría Ligera (MQTT, CoAP, Modbus RTU/RS-485) y Tolerancia a Fallas Offline",
+            "5.4 Lazos de Control Cerrado (PID y Lógica Fuzzy) para Accionamiento Autónomo de Válvulas Solenoides, Bombas con Variador de Frecuencia y Dosificadores de Fertirrigación",
+            "5.5 Dimensionamiento de Microrredes Fotovoltaicas Off-Grid para Nodos Sensores y Estaciones de Bombeo: Balance Energético, Autonomía de Baterías y Protección contra Sobretensiones Atmosféricas (DPS)",
+            "5.6 Seguridad Física, Calibración Gravimétrica de Sensores de Humedad y Arquitectura de Almacenamiento de Series Temporales (Time-Series Database)"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Capítulo 6 — Manejo Integrado de Plagas, Enfermedades y Bioestimulación Fisiológica de Bajo Impacto",
+          "topics": [
+            "6.1 Epidemiología y Niveles de Daño Económico (NDE) de las Principales Plagas: Broca del Café (Hypothenemus hampei), Minador de la Hoja (Leucoptera coffeella), Ácaros y Cochinillas",
+            "6.2 Etiología y Modelado Climático de Enfermedades Fúngicas y Bacterianas: Roya (Hemileia vastatrix), Cercosporiosis, Phoma, Mancha Mantecosa y Nematodos (Meloidogyne spp.)",
+            "6.3 Muestreo Sistemático por Lote, Monitoreo mediante Trampas Semioquímicas e Índices de Infestación Georreferenciados",
+            "6.4 Control Biológico Aplicado y Conservativo: Hongos Entomopatógenos (Beauveria bassiana, Metarhizium anisopliae), Bacillus spp., Trichoderma spp. y Parasitoides",
+            "6.5 Caldos Fitoprotectores Clásicos (Bordelés, Viçosa y Sulfocálcico), Inductores de Resistencia Sistémica Adquirida (RSA) y Bioestimulación con Aminoácidos, Extractos de Algas y Ácidos Húmicos/Fúlvicos",
+            "6.6 Tecnología de Aplicación: Espectro de Gotas (DMV), Volumen de Calda Basado en el Índice de Área Foliar (TRV), Condiciones Psicrométricas Límites y Prevención de Deriva"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Capítulo 7 — Maduración Fisiológica, Punto Óptimo de Cosecha Selectiva y Mecanizada",
+          "topics": [
+            "7.1 Bioquímica de la Maduración del Fruto: Evolución de Azúcares Reductores y No Reductores, Ácidos Clorogénicos, Trigonelina, Cafeína, Lípidos y Compuestos Volátiles Precursores",
+            "7.2 Cinética de la Fuerza de Desprendimiento Físico del Pedúnculo (FDF) en Frutos Verdes y Cerezas e Índices de Maduración Óptima (°Brix, Relación °Brix/Acidez y Colorimetría CIELAB)",
+            "7.3 Planificación Operacional de Cosecha: Estimación de Cosecha por Muestreo Estratificado, Mapeo de Maduración y Escalonamiento de Lotes por Ciclo (Precoz, Medio y Tardío)",
+            "7.4 Modalidades de Cosecha: Recolección Manual Selectiva en Lona, Cosecha Semimecanizada (Derribadoras Portátiles y Tractorizadas) y Cosechadoras Autopropulsadas",
+            "7.5 Cinética de Vibración Mecánica: Calibración de Frecuencia (Hz), Amplitud de Oscilación de Varillas y Velocidad de Desplazamiento para Cosecha Selectiva de Cerezas con Mínimo Daño Foliar",
+            "7.6 Logística de Poscosecha Inmediata: Tiempo Máximo de Espera entre Derribo y Recepción, Control de Temperatura de la Masa de Frutos y Prevención de Fermentaciones Indeseadas en el Campo"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Capítulo 8 — Ingeniería Poscosecha: Vía Seca, Vía Húmeda, Fermentación Controlada y Secado de Precisión",
+          "topics": [
+            "8.1 Ingeniería de la Unidad de Beneficio Húmedo: Recepción en Tolva, Zarandeo Neumático, Lavador Hidráulico de Flujo Continuo y Separación Densimétrica (Flote vs. Cereza/Verde)",
+            "8.2 Procesamientos Clásicos e Híbridos: Vía Seca (Natural), Descascarado (CD), Despulpado (Washed) y Desmucilaginado Mecánico/Semilavado (Honey: Yellow, Red y Black)",
+            "8.3 Biotecnología de la Fermentación Controlada: Microbiología Indígena vs. Cultivos Iniciadores (Levaduras y Bacterias Lácticas), Biorreactores Aerobios y Anaerobios, Maceración Carbónica y Monitoreo de pH, °Brix y Temperatura",
+            "8.4 Termodinámica y Psicrometría del Secado del Café: Curvas de Desorción, Agua Libre vs. Agua Ligada, Tasa de Secado y Límites Térmicos de la Masa de Granos (≤ 40 °C para Cafés Especiales)",
+            "8.5 Infraestructura de Secado: Patios Pavimentados, Camas Elevadas, Invernaderos Agrícolas con Extracción y Secadoras Mecánicas (Rotativas, Verticales de Flujo Cruzado/Concurrente y Capa Fija con Inversión de Flujo)",
+            "8.6 Reposo Estabilizador en Tolvas de Madera/Silos Ventilados, Equilibrio Higroscópico (11,0% a 11,5% b.h.), Actividad de Agua (aw < 0,60) y Beneficio Seco (Trilla)"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Capítulo 9 — Clasificación Física, Análisis Sensorial (Protocolo SCA/CQI), Tueste Técnico y Trazabilidad",
+          "topics": [
+            "9.1 Clasificación Física Oficial (COB y Estándares Internacionales Green Coffee): Tabla de Defectos Intrínsecos (Tipo 1) y Extrínsecos (Tipo 2), Equivalencia de Puntos, Zarandas Granulométricas (Plana y Caracolillo), Color y Aspecto",
+            "9.2 Física y Química del Tueste de Muestra y Tueste Comercial: Transferencia de Calor (Conducción, Convección y Radiación), Reacciones de Maillard, Degradación de Strecker, Caramelización, Pirólisis, First Crack y Development Time Ratio (DTR)",
+            "9.3 Protocolos Internacionales de Análisis Sensorial: Metodología para Coffea arabica (Specialty Coffee) y Protocolo Específico para Coffea canephora (Fine Robusta / Conilon Especial)",
+            "9.4 Atributos Sensoriales Cuantitativos y Cualitativos: Fragancia/Aroma, Sabor, Residual, Acidez, Cuerpo, Balance, Dulzor, Uniformidad, Taza Limpia y Calibración de Panel de Catadores",
+            "9.5 Empaques de Alta Barrera (Herméticos al Oxígeno y Humedad), Almacenamiento Climatizado de Café Verde y Preservación del Potencial Sensorial en la Exportación",
+            "9.6 Arquitectura de Trazabilidad de Lote (Del Lote a la Taza): Identificación Unívoca, Registro de Variables de Campo/Poscosecha y Dictámenes Técnicos Auditables"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Capítulo 10 — Gestión Económica, Costos de Producción por Hectárea, Certificaciones y Comercialización Global",
+          "topics": [
+            "10.1 Estructura de Costos en la Caficultura según la Metodología CONAB/CEPEA: Costo Operacional Efectivo (COE), Costo Operacional Total (COT) y Costo Total (CT) por Hectárea y por Saco Beneficiado (60 kg)",
+            "10.2 Modelado de Viabilidad Financiera de Cultivos Perennes: Flujo de Caja Descontado (15–20 años), Valor Presente Neto (VPN / VPL), Tasa Interna de Retorno (TIR), Payback Descontado y Costo de la Bienalidad",
+            "10.3 Indicadores de Eficiencia Operacional y Productividad: Sacos/ha, Rendimiento de Bola/Cereza a Café Beneficiado (Renda), Productividad de la Mano de Obra y Costo Hora-Máquina",
+            "10.4 Certificaciones Socioambientales, Trazabilidad Cero Deforestación y Créditos de Carbono: Requisitos de Cumplimiento, Balance de Gases de Efecto Invernadero (GEI) y Secuestro de Carbono en el Suelo y Biomasa",
+            "10.5 Dinámica de Formación de Precios en el Mercado Internacional: Bolsas de Futuros (Contratos Arábica y Robusta), Diferenciales Físicos (Basis), Tipo de Cambio y Análisis de Volatilidad",
+            "10.6 Estrategias de Hedge y Comercialización: Contratos a Plazo (CPR Física y Financiera), Mercado de Futuros, Coberturas con Opciones (Put / Call), Barter de Insumos y Venta Directa de Microlotes (Direct Trade)"
+          ]
+        }
+      ]
+    }
+  }
+};
+      let currentLang = "pt";
+      let currentCheckoutMode = "full";
+      let pollingTimer = null;
+      let kdpCountdownTimer = null;
+      let activeCodigo = "";
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function padTwo(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function isValidUrl(url) {
+        const s = String(url || "").trim();
+        return Boolean(s && s !== "#" && !s.startsWith("#LINK_"));
+      }
+
+      function getKdpSelectRemainingMs() {
+        const ks = BOOK_DATA.kdpSelect || {};
+        if (!ks.enabled || !ks.publishDate) return 0;
+        const m = String(ks.publishDate).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return 0;
+        const pubDate = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0);
+        const endMs = pubDate.getTime() + 90 * 24 * 60 * 60 * 1000;
+        return Math.max(0, endMs - Date.now());
+      }
+
+      function renderOfferItems(items) {
+        return (items || []).map((raw) => {
+          const s = String(raw || "").trim();
+          if (s.startsWith("—") || s.startsWith("- ")) {
+            const clean = s.replace(/^[—-]+\s*/, "");
+            return `<li class="benefit-item chk-no"><span class="benefit-mark">—</span><span>${escapeHtml(clean)}</span></li>`;
+          }
+          const clean = s.replace(/^[✓]+\s*/, "");
+          return `<li class="benefit-item chk-yes"><span class="benefit-mark">✓</span><span>${escapeHtml(clean)}</span></li>`;
+        }).join("");
+      }
+
+      function renderAnchorPrice(orig, curr, fromPrefix, toPrefix) {
+        const o = String(orig || "").trim();
+        const c = String(curr || "").trim();
+        if (o) {
+          const oTxt = o.toLowerCase().startsWith(fromPrefix.toLowerCase()) ? o : `${fromPrefix} ${o}`;
+          const cTxt = c.toLowerCase().startsWith(toPrefix.toLowerCase()) ? c : `${toPrefix} ${c}`;
+          return `<span class="price-from">${escapeHtml(oTxt)}</span><div class="offer-price">${escapeHtml(cTxt)}</div>`;
+        }
+        return `<div class="offer-price">${escapeHtml(c)}</div>`;
+      }
+
+      function setButtonLink(el, url, activeText, fallbackText) {
+        if (!el) return;
+        const clean = String(url || "").trim();
+        if (!BOOK_DATA.published) {
+          el.href = "#";
+          el.textContent = fallbackText;
+          el.classList.add("is-disabled");
+          return;
+        }
+        if (!isValidUrl(clean)) {
+          el.href = "#";
+          el.textContent = activeText;
+          el.classList.add("is-disabled");
+        } else {
+          el.href = clean;
+          el.textContent = activeText;
+          el.classList.remove("is-disabled");
+        }
+      }
+
+      function updateChannelVisibilityAndGrid() {
+        const t = UI_TEXTS[currentLang] || UI_TEXTS.pt;
+        const d = BOOK_DATA.languages[currentLang] || BOOK_DATA.languages.pt;
+        const ch = BOOK_DATA.channels || {};
+        const offers = d.offers || {};
+        const kdpO = offers.kdp || {};
+        const hotO = offers.hotmart || {};
+
+        const remainingMs = getKdpSelectRemainingMs();
+        const inExclusivity = remainingMs > 0;
+
+        // Banner KDP Select
+        const ksBox = document.getElementById("kdpSelectCountdownBox");
+        if (ksBox) {
+          if (inExclusivity) {
+            ksBox.classList.remove("hidden");
+            document.getElementById("kdpSelectBadge").textContent = t.kdp_select_badge;
+            document.getElementById("kdpSelectPrefix").textContent = t.kdp_select_prefix;
+            const days = Math.floor(remainingMs / 86400000);
+            const hrs = Math.floor((remainingMs % 86400000) / 3600000);
+            const mins = Math.floor((remainingMs % 3600000) / 60000);
+            const secs = Math.floor((remainingMs % 60000) / 1000);
+            document.getElementById("kdpSelectTimer").textContent = t.kdp_select_days_tpl
+              .replace("{days}", String(days))
+              .replace("{hh}", padTwo(hrs))
+              .replace("{mm}", padTwo(mins))
+              .replace("{ss}", padTwo(secs));
+          } else {
+            ksBox.classList.add("hidden");
+          }
+        }
+
+        let visibleCount = 0;
+
+        // Card 1: Amazon KDP (eBook + Impresso independentes)
+        const showEbook = Boolean(ch.kdpEbook) && isValidUrl(kdpO.checkoutTarget);
+        const showPrint = Boolean(ch.kdpPrint) && isValidUrl(kdpO.checkoutSecondary);
+        const showKdp = showEbook || showPrint;
+        const cardKdp = document.getElementById("cardKdp");
+        if (cardKdp) {
+          cardKdp.style.display = showKdp ? "flex" : "none";
+          const ebBox = document.getElementById("kdpEbookPriceBox");
+          const ebBtn = document.getElementById("btnKdpEbook");
+          const prBox = document.getElementById("kdpPrintPriceBox");
+          const prBtn = document.getElementById("btnKdpPrint");
+          if (ebBox) ebBox.style.display = showEbook ? "block" : "none";
+          if (ebBtn) ebBtn.style.display = showEbook ? "inline-flex" : "none";
+          if (prBox) prBox.style.display = showPrint ? "block" : "none";
+          if (prBtn) prBtn.style.display = showPrint ? "inline-flex" : "none";
+          if (showKdp) visibleCount += 1;
+        }
+
+        // Card 2: Hotmart (bloqueado durante exclusividade KDP Select)
+        const showHotmart = Boolean(ch.hotmart) && isValidUrl(hotO.checkoutTarget) && !inExclusivity;
+        const cardHot = document.getElementById("cardHotmart");
+        if (cardHot) {
+          cardHot.style.display = showHotmart ? "flex" : "none";
+          if (showHotmart) visibleCount += 1;
+        }
+
+        // Card 3: Site Próprio Pix Direto (bloqueado durante exclusividade KDP Select)
+        const showPix = Boolean(ch.sitePix) && !inExclusivity;
+        const cardPix = document.getElementById("cardSitePix");
+        if (cardPix) {
+          cardPix.style.display = showPix ? "flex" : "none";
+          if (showPix) visibleCount += 1;
+        }
+
+        // Card 4: Pacote Avulso Materiais + Audiobook
+        const showMat = Boolean(ch.materialsStandalone);
+        const cardMat = document.getElementById("materialsStandaloneCard");
+        if (cardMat) {
+          cardMat.style.display = showMat ? "flex" : "none";
+          if (showMat) visibleCount += 1;
+        }
+
+        const grid = document.getElementById("purchaseGrid");
+        if (grid) {
+          grid.className = "purchase-grid cols-" + Math.max(1, Math.min(4, visibleCount || 1));
+          grid.style.display = visibleCount > 0 ? "grid" : "none";
+        }
+
+        if (kdpCountdownTimer) {
+          clearTimeout(kdpCountdownTimer);
+          kdpCountdownTimer = null;
+        }
+        if (inExclusivity) {
+          kdpCountdownTimer = setTimeout(updateChannelVisibilityAndGrid, 1000);
+        }
+      }
+
+      function renderLanguage(lang) {
+        if (!BOOK_DATA.languages[lang]) lang = "pt";
+        currentLang = lang;
+        const t = UI_TEXTS[lang] || UI_TEXTS.pt;
+        const d = BOOK_DATA.languages[lang] || BOOK_DATA.languages.pt;
+        const hasMat = Boolean(BOOK_DATA.hasDidacticMaterial);
+        const hasAudio = Boolean(BOOK_DATA.hasAudiobook);
+
+        document.documentElement.lang = t.html_lang;
+        document.title = (d.title || "Hamally Editora") + " — Hamally Editora";
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+
+        const coverEl = document.getElementById("heroCoverImg");
+        if (coverEl) {
+          coverEl.onerror = function () {
+            if (coverEl.dataset.fallbackApplied) return;
+            coverEl.dataset.fallbackApplied = "1";
+            coverEl.src = d.fallbackCover;
+          };
+          delete coverEl.dataset.fallbackApplied;
+          coverEl.src = d.cover;
+          coverEl.alt = d.title;
+        }
+
+        document.getElementById("navOfertas").textContent = t.nav_ofertas;
+        document.getElementById("navModulos").textContent = t.nav_modulos;
+        document.getElementById("navSuporte").textContent = t.nav_suporte;
+        document.getElementById("btnHeaderApoio").textContent = t.btn_area_leitor;
+
+        document.getElementById("heroTag").textContent = d.tag || "";
+        const statusEl = document.getElementById("heroStatus");
+        statusEl.textContent = BOOK_DATA.published ? t.status_publicado : t.status_em_breve;
+        statusEl.className = "status-pill " + (BOOK_DATA.published ? "is-published" : "is-soon");
+
+        document.getElementById("heroTitle").textContent = d.title || "";
+        document.getElementById("heroSubtitle").textContent = d.subtitle || "";
+
+        const audioBox = document.getElementById("audioDemoBox");
+        if (audioBox) {
+          const audioTitle = document.getElementById("audioDemoTitle");
+          const audioPlayer = document.getElementById("audioDemoPlayer");
+          audioTitle.textContent = t.audio_demo_title;
+          if (hasAudio && d.demoAudio) {
+            audioBox.style.display = "block";
+            if (audioPlayer.getAttribute("data-src") !== d.demoAudio) {
+              audioPlayer.pause();
+              audioPlayer.src = d.demoAudio;
+              audioPlayer.setAttribute("data-src", d.demoAudio);
+              audioPlayer.load();
+            }
+          } else {
+            audioPlayer.pause();
+            audioPlayer.removeAttribute("src");
+            audioPlayer.removeAttribute("data-src");
+            audioBox.style.display = "none";
+          }
+        }
+
+        document.getElementById("heroSpecs").textContent = d.specs || "";
+        document.getElementById("lblAutor").textContent = t.autor_label;
+        document.getElementById("lblEditora").textContent = t.editora_label;
+        document.getElementById("heroSynopsis").textContent = d.synopsis || "";
+
+        document.getElementById("cardsSectionTitle").textContent = t.cards_section_title;
+        document.getElementById("cardsSectionSub").textContent = t.cards_section_sub;
+
+        const offers = d.offers || {};
+        const kdpO = offers.kdp || {};
+        const hotO = offers.hotmart || {};
+        const pixO = offers.pix || {};
+        const matO = offers.materials || {};
+
+        if (document.getElementById("cardKdp")) {
+          document.getElementById("kdpBadge").textContent = kdpO.badge || "";
+          document.getElementById("kdpTitle").textContent = kdpO.title || "";
+          document.getElementById("kdpEbookLabel").textContent = t.kdp_ebook_label;
+          document.getElementById("kdpPrintLabel").textContent = t.kdp_print_label;
+          document.getElementById("kdpPriceWrap").innerHTML = renderAnchorPrice(kdpO.originalPrice, kdpO.price, t.price_from_prefix, t.price_to_prefix);
+          document.getElementById("kdpPrintPriceWrap").innerHTML = renderAnchorPrice(kdpO.originalPriceSecondary, kdpO.priceSecondary, t.price_from_prefix, t.price_to_prefix);
+          document.getElementById("kdpBenefits").innerHTML = renderOfferItems(kdpO.items);
+          setButtonLink(document.getElementById("btnKdpEbook"), kdpO.checkoutTarget, kdpO.buttonText, t.em_breve_btn);
+          setButtonLink(document.getElementById("btnKdpPrint"), kdpO.checkoutSecondary, kdpO.buttonSecondaryText, t.em_breve_btn);
+        }
+
+        if (document.getElementById("cardHotmart")) {
+          document.getElementById("hotmartBadge").textContent = hotO.badge || "";
+          document.getElementById("hotmartTitle").textContent = hotO.title || "";
+          document.getElementById("hotmartPriceWrap").innerHTML = renderAnchorPrice(hotO.originalPrice, hotO.price, t.price_from_prefix, t.price_to_prefix);
+          document.getElementById("hotmartBenefits").innerHTML = renderOfferItems(hotO.items);
+          setButtonLink(document.getElementById("btnHotmart"), hotO.checkoutTarget, hotO.buttonText, t.em_breve_btn);
+        }
+
+        if (document.getElementById("cardSitePix")) {
+          document.getElementById("pixBadge").textContent = pixO.badge || "";
+          document.getElementById("pixTitle").textContent = pixO.title || "";
+          document.getElementById("pixPriceWrap").innerHTML = renderAnchorPrice(pixO.originalPrice, pixO.price, t.price_from_prefix, t.price_to_prefix);
+          document.getElementById("pixBenefits").innerHTML = renderOfferItems(pixO.items);
+          const btnPix = document.getElementById("btnAbrirPix");
+          if (btnPix) {
+            if (btnPix.tagName === "A") {
+              setButtonLink(btnPix, pixO.checkoutTarget, pixO.buttonText, t.em_breve_btn);
+            } else if (BOOK_DATA.published) {
+              btnPix.textContent = pixO.buttonText || "";
+              btnPix.disabled = false;
+              btnPix.classList.remove("is-disabled");
+            } else {
+              btnPix.textContent = t.em_breve_btn;
+              btnPix.disabled = true;
+              btnPix.classList.add("is-disabled");
+            }
+          }
+        }
+
+        const matCard = document.getElementById("materialsStandaloneCard");
+        if (matCard) {
+          document.getElementById("matBadge").textContent = matO.badge || "";
+          document.getElementById("matTitle").textContent = matO.title || "";
+          document.getElementById("matPriceWrap").innerHTML = renderAnchorPrice(matO.originalPrice, matO.price, t.price_from_prefix, t.price_to_prefix);
+          document.getElementById("matBenefits").innerHTML = renderOfferItems(matO.items);
+          const matBtn = document.getElementById("btnMaterialsAction");
+          if (matBtn) {
+            if (matBtn.tagName === "A") {
+              setButtonLink(matBtn, matO.checkoutTarget, matO.buttonText, t.em_breve_btn);
+            } else if (BOOK_DATA.published) {
+              matBtn.textContent = matO.buttonText || "";
+              matBtn.disabled = false;
+              matBtn.classList.remove("is-disabled");
+            } else {
+              matBtn.textContent = t.em_breve_btn;
+              matBtn.disabled = true;
+              matBtn.classList.add("is-disabled");
+            }
+          }
+        }
+
+        updateChannelVisibilityAndGrid();
+
+        document.getElementById("supportBarTitle").textContent = t.support_bar_title;
+        document.getElementById("supportBarDesc").textContent = (hasMat || (BOOK_DATA.channels && BOOK_DATA.channels.sitePix)) ? t.support_bar_desc_rich : t.support_bar_desc_clean;
+        document.getElementById("supportBarBtn").textContent = t.support_bar_btn;
+
+        document.getElementById("chaptersTitle").textContent = t.chapters_title;
+        document.getElementById("chaptersSub").textContent = t.chapters_sub;
+
+        const grid = document.getElementById("chapters-grid");
+        const chaps = d.chapters || [];
+        if (chaps.length === 0) {
+          grid.innerHTML = `<div class="chapters-empty">${escapeHtml(t.chapters_empty)}</div>`;
+        } else {
+          grid.innerHTML = chaps.map((ch, idx) => {
+            const num = padTwo(ch.number || idx + 1);
+            const topics = (ch.topics || []).length
+              ? `<ul class="chapter-topics">${ch.topics.map((tp) => `<li>${escapeHtml(tp)}</li>`).join("")}</ul>`
+              : "";
+            return `
+              <article class="chapter-card">
+                <div class="chapter-head">
+                  <span class="chapter-badge">${escapeHtml(t.module_prefix)} ${num}</span>
+                </div>
+                <h3 class="chapter-title">${escapeHtml(ch.title)}</h3>
+                ${topics}
+              </article>`;
+          }).join("");
+        }
+
+        document.getElementById("footerTagline").textContent = t.footer_tagline;
+        document.getElementById("footerLinksTitle").textContent = t.footer_links_title;
+        document.getElementById("footerCatalog").textContent = t.footer_catalog;
+        document.getElementById("footerApoio").textContent = t.footer_apoio;
+        document.getElementById("footerOfertas").textContent = t.footer_ofertas;
+        document.getElementById("footerModulos").textContent = t.footer_modulos;
+        document.getElementById("footerSupportTitle").textContent = t.footer_support_title;
+        document.getElementById("footerCopy").textContent = t.footer_copy;
+
+        updateModalLabels();
+        try { localStorage.setItem("hamally_lang", lang); } catch (_e) {}
+      }
+
+      function updateModalLabels() {
+        const t = UI_TEXTS[currentLang] || UI_TEXTS.pt;
+        const d = BOOK_DATA.languages[currentLang] || BOOK_DATA.languages.pt;
+        const offers = d.offers || {};
+        const pixO = offers.pix || {};
+        const matO = offers.materials || {};
+        const isMat = currentCheckoutMode === "materials";
+
+        document.getElementById("pixModalTitle").textContent = isMat ? t.pix_modal_title_mat : t.pix_modal_title;
+        document.getElementById("pixModalSub").textContent = t.pix_modal_sub;
+        document.getElementById("pixBookSummaryTitle").textContent = isMat
+          ? `${d.title} — ${matO.title || ""}`
+          : (d.title || "");
+        document.getElementById("pixModalPrice").textContent = isMat ? (matO.price || "") : (pixO.price || "");
+
+        const manualBox = document.getElementById("pixManualKeyBox");
+        const keyStr = String(isMat ? (matO.checkoutTarget || "") : (pixO.checkoutTarget || "")).trim();
+        if (keyStr && !keyStr.startsWith("http")) {
+          manualBox.textContent = `${t.pix_manual_key_label} ${keyStr}`;
+          manualBox.classList.remove("hidden");
+        } else {
+          manualBox.classList.add("hidden");
+        }
+
+        document.getElementById("pixEmailLabel").textContent = t.pix_email_label;
+        document.getElementById("pixEmailInput").placeholder = t.pix_email_placeholder;
+        document.getElementById("pixGenerateBtn").textContent = t.pix_generate_btn;
+        document.getElementById("pixScanHint").textContent = t.pix_scan_hint;
+        document.getElementById("pixCopyBtn").textContent = t.pix_copy_btn;
+        document.getElementById("pixStatusPill").textContent = t.pix_waiting;
+        document.getElementById("pixPaidTitle").textContent = t.pix_paid_title;
+        document.getElementById("pixPaidDesc").textContent = t.pix_paid_desc;
+        document.getElementById("pixAccessLink").textContent = t.pix_access_btn;
+      }
+
+      function stopPolling() {
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+          pollingTimer = null;
+        }
+      }
+
+      function openPixModal(mode) {
+        currentCheckoutMode = mode === "materials" ? "materials" : "full";
+        stopPolling();
+        activeCodigo = "";
+        updateModalLabels();
+        document.getElementById("pixForm").classList.remove("hidden");
+        document.getElementById("pixResultArea").classList.add("hidden");
+        document.getElementById("pixPaidArea").classList.add("hidden");
+        document.getElementById("pixErrorBox").classList.add("hidden");
+        document.getElementById("pixModal").classList.add("open");
+      }
+
+      function closePixModal() {
+        stopPolling();
+        document.getElementById("pixModal").classList.remove("open");
+      }
+
+      function showPixError(msg) {
+        const box = document.getElementById("pixErrorBox");
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+
+      function startStatusPolling(codigo) {
+        stopPolling();
+        if (!codigo) return;
+        const apiBase = (BOOK_DATA.pixApiBase || "https://hamally-sistema.workers.dev").replace(/\/+$/, "");
+        const portalBase = (BOOK_DATA.portalUrl || "https://hamally-sistema.workers.dev").replace(/\/+$/, "");
+        const checkStatus = async () => {
+          try {
+            const resp = await fetch(apiBase + "/api/pix/status?codigo=" + encodeURIComponent(codigo));
+            if (!resp.ok) return;
+            const data = await resp.json();
+            if (data && data.pago === true) {
+              stopPolling();
+              document.getElementById("pixResultArea").classList.add("hidden");
+              document.getElementById("pixForm").classList.add("hidden");
+              const accessUrl = portalBase + "/?codigo=" + encodeURIComponent(codigo);
+              document.getElementById("pixAccessLink").href = accessUrl;
+              document.getElementById("pixPaidArea").classList.remove("hidden");
+            }
+          } catch (_err) {}
+        };
+        pollingTimer = setInterval(checkStatus, 5000);
+      }
+
+      document.getElementById("pixForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const t = UI_TEXTS[currentLang] || UI_TEXTS.pt;
+        const d = BOOK_DATA.languages[currentLang] || BOOK_DATA.languages.pt;
+        const offers = d.offers || {};
+        const pixO = offers.pix || {};
+        const matO = offers.materials || {};
+        const email = document.getElementById("pixEmailInput").value.trim();
+        const errBox = document.getElementById("pixErrorBox");
+        errBox.classList.add("hidden");
+
+        if (!email || !email.includes("@")) {
+          showPixError(t.pix_err_email);
+          return;
+        }
+
+        const btn = document.getElementById("pixGenerateBtn");
+        btn.disabled = true;
+        btn.textContent = t.pix_generating;
+
+        const isMat = currentCheckoutMode === "materials";
+        const baseSlug = BOOK_DATA.r2Slug || BOOK_DATA.slug;
+        const targetLivro = isMat ? `${baseSlug}-materiais` : baseSlug;
+        const targetValor = isMat ? (matO.priceNumeric || 27.0) : (pixO.priceNumeric || 37.0);
+        const apiBase = (BOOK_DATA.pixApiBase || "https://hamally-sistema.workers.dev").replace(/\/+$/, "");
+        const portalBase = (BOOK_DATA.portalUrl || "https://hamally-sistema.workers.dev").replace(/\/+$/, "");
+
+        try {
+          const resp = await fetch(apiBase + "/api/pix/criar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              livro: targetLivro,
+              idioma: currentLang,
+              valor: targetValor,
+              email: email
+            })
+          });
+
+          const data = await resp.json();
+          if (!resp.ok) {
+            throw new Error((data && (data.error || data.message)) || t.pix_err_api);
+          }
+
+          activeCodigo = String(data.codigo || data.id || data.txid || "");
+          const qrRaw = data.qr_code_base64 || data.qrcode_base64 || data.qr_code_image || data.imagem_qrcode || "";
+          const copiaCola = data.pix_copia_e_cola || data.copia_e_cola || data.qr_code || data.payload || data.emv || "";
+
+          const qrBox = document.getElementById("pixQrBox");
+          const qrImg = document.getElementById("pixQrImg");
+          if (qrRaw) {
+            qrImg.src = qrRaw.startsWith("data:") || qrRaw.startsWith("http")
+              ? qrRaw
+              : "data:image/png;base64," + qrRaw;
+            qrBox.classList.remove("hidden");
+          } else {
+            qrBox.classList.add("hidden");
+          }
+
+          document.getElementById("pixCopiaCola").value = copiaCola;
+          document.getElementById("pixForm").classList.add("hidden");
+          document.getElementById("pixResultArea").classList.remove("hidden");
+
+          if (data.pago === true && activeCodigo) {
+            document.getElementById("pixResultArea").classList.add("hidden");
+            document.getElementById("pixAccessLink").href = portalBase + "/?codigo=" + encodeURIComponent(activeCodigo);
+            document.getElementById("pixPaidArea").classList.remove("hidden");
+          } else if (activeCodigo) {
+            startStatusPolling(activeCodigo);
+          }
+        } catch (err) {
+          showPixError(err && err.message ? err.message : t.pix_err_api);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t.pix_generate_btn;
+        }
+      });
+
+      document.getElementById("pixCopyBtn").addEventListener("click", async function () {
+        const t = UI_TEXTS[currentLang] || UI_TEXTS.pt;
+        const code = document.getElementById("pixCopiaCola").value;
+        try {
+          await navigator.clipboard.writeText(code);
+          this.textContent = t.pix_copied;
+          setTimeout(() => { this.textContent = t.pix_copy_btn; }, 2200);
+        } catch (_e) {
+          document.getElementById("pixCopiaCola").select();
+          document.execCommand("copy");
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => renderLanguage(btn.dataset.lang));
+      });
+
+      const btnPixEl = document.getElementById("btnAbrirPix");
+      if (btnPixEl && btnPixEl.tagName === "BUTTON") {
+        btnPixEl.addEventListener("click", () => openPixModal("full"));
+      }
+      const matActionEl = document.getElementById("btnMaterialsAction");
+      if (matActionEl && matActionEl.tagName === "BUTTON") {
+        matActionEl.addEventListener("click", () => openPixModal("materials"));
+      }
+      document.getElementById("btnClosePixModal").addEventListener("click", closePixModal);
+      document.getElementById("pixModal").addEventListener("click", function (e) {
+        if (e.target === this) closePixModal();
+      });
+
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      let savedLang = "pt";
+      try { savedLang = localStorage.getItem("hamally_lang") || "pt"; } catch (_e) {}
+      const initialLang = ["pt", "en", "es"].includes(urlLang) ? urlLang : (["pt", "en", "es"].includes(savedLang) ? savedLang : "pt");
+      renderLanguage(initialLang);
+    })();
+  </script>
+</body>
+</html>
