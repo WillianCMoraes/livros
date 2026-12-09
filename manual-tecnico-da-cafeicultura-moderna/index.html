@@ -1071,16 +1071,16 @@
       margin-bottom: 0.6rem;
     }
 
-    .pix-manual-box {
-      margin-top: 0.25rem;
-      margin-bottom: 0.85rem;
-      padding: 0.65rem 0.85rem;
+    .pix-order-code {
+      margin: 0.4rem 0 0.65rem;
+      padding: 0.55rem 0.85rem;
       border-radius: 8px;
       background: var(--bg-surface);
       border: 1px solid rgba(197, 160, 89, 0.45);
       color: var(--gold-champagne);
-      font-size: 0.84rem;
-      word-break: break-all;
+      font-size: 0.86rem;
+      text-align: center;
+      font-family: var(--font-mono);
     }
 
     .pix-status-pill {
@@ -1684,17 +1684,18 @@
         <strong id="pixModalPrice">R$ 49,99</strong>
       </div>
 
-      <div id="pixManualKeyBox" class="pix-manual-box hidden"></div>
-
       <form id="pixForm">
         <label class="field-label" for="pixEmailInput" id="pixEmailLabel">Seu melhor e-mail (para registro do acesso)</label>
         <input type="email" id="pixEmailInput" class="input-dark" placeholder="seunome@exemplo.com" required />
         <button type="submit" class="btn btn-pix" id="pixGenerateBtn">Gerar QR Code Pix</button>
       </form>
 
-      <div id="pixErrorBox" class="pix-error hidden"></div>
+      <div id="pixErrorBox" class="pix-error hidden" role="alert"></div>
 
       <div id="pixResultArea" class="hidden">
+        <div id="pixOrderCodeBox" class="pix-order-code hidden">
+          <span id="pixOrderCodeLabel">Código do Pedido</span>: <strong id="pixOrderCodeValue"></strong>
+        </div>
         <p style="font-size:0.86rem; color:var(--text-secondary); margin:0.5rem 0;" id="pixScanHint">
           Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix abaixo:
         </p>
@@ -1899,7 +1900,7 @@
     "pix_access_btn": "Acessar Meu Livro Agora",
     "pix_err_email": "Por favor, informe um e-mail válido.",
     "pix_err_api": "Não foi possível gerar o Pix agora. Tente novamente em instantes.",
-    "pix_manual_key_label": "Chave Pix para Pagamento Direto:",
+    "pix_order_code_label": "Código do Pedido",
     "cover_zoom_hint": "🔍 Passe o mouse ou clique para ampliar",
     "lightbox_title": "Visualização da Capa",
     "btn_free_sample": "📖 Ler Amostra Grátis",
@@ -1967,7 +1968,7 @@
     "pix_access_btn": "Access My Book Now",
     "pix_err_email": "Please enter a valid email address.",
     "pix_err_api": "Could not create the Pix charge right now. Please try again shortly.",
-    "pix_manual_key_label": "Direct Pix Key:",
+    "pix_order_code_label": "Order Code",
     "cover_zoom_hint": "🔍 Hover or click to zoom in",
     "lightbox_title": "Book Cover Preview",
     "btn_free_sample": "📖 Read Free Sample",
@@ -2035,7 +2036,7 @@
     "pix_access_btn": "Acceder a Mi Libro Ahora",
     "pix_err_email": "Por favor, ingresa un correo electrónico válido.",
     "pix_err_api": "No fue posible generar el Pix ahora. Intenta nuevamente en unos instantes.",
-    "pix_manual_key_label": "Clave Pix Directa:",
+    "pix_order_code_label": "Código del Pedido",
     "cover_zoom_hint": "🔍 Pasa el cursor o haz clic para ampliar",
     "lightbox_title": "Vista Ampliada de Portada",
     "btn_free_sample": "📖 Leer Muestra Gratis",
@@ -3111,14 +3112,8 @@
           : (d.title || "");
         document.getElementById("pixModalPrice").textContent = isMat ? (matO.price || "") : (pixO.price || "");
 
-        const manualBox = document.getElementById("pixManualKeyBox");
-        const keyStr = String(isMat ? (matO.checkoutTarget || "") : (pixO.checkoutTarget || "")).trim();
-        if (keyStr && !keyStr.startsWith("http")) {
-          manualBox.textContent = `${t.pix_manual_key_label} ${keyStr}`;
-          manualBox.classList.remove("hidden");
-        } else {
-          manualBox.classList.add("hidden");
-        }
+        const orderLbl = document.getElementById("pixOrderCodeLabel");
+        if (orderLbl) orderLbl.textContent = t.pix_order_code_label;
 
         document.getElementById("pixEmailLabel").textContent = t.pix_email_label;
         document.getElementById("pixEmailInput").placeholder = t.pix_email_placeholder;
@@ -3147,6 +3142,11 @@
         document.getElementById("pixResultArea").classList.add("hidden");
         document.getElementById("pixPaidArea").classList.add("hidden");
         document.getElementById("pixErrorBox").classList.add("hidden");
+        const orderBox = document.getElementById("pixOrderCodeBox");
+        if (orderBox) orderBox.classList.add("hidden");
+        const qrImg = document.getElementById("pixQrImg");
+        if (qrImg) qrImg.removeAttribute("src");
+        document.getElementById("pixCopiaCola").value = "";
         document.getElementById("pixModal").classList.add("open");
       }
 
@@ -3207,7 +3207,8 @@
         const isMat = currentCheckoutMode === "materials";
         const baseSlug = BOOK_DATA.r2Slug || BOOK_DATA.slug;
         const targetLivro = isMat ? `${baseSlug}-materiais` : baseSlug;
-        const targetValor = isMat ? (matO.priceNumeric || 27.0) : (pixO.priceNumeric || 37.0);
+        const rawValor = isMat ? (matO.priceNumeric || 27.0) : (pixO.priceNumeric || 37.0);
+        const targetValor = Number(Number(rawValor).toFixed(2));
         const apiBase = (BOOK_DATA.pixApiBase || "https://app.hamally.store").replace(/\/+$/, "");
         const portalBase = (BOOK_DATA.portalUrl || "https://app.hamally.store").replace(/\/+$/, "");
 
@@ -3218,19 +3219,60 @@
             body: JSON.stringify({
               livro: targetLivro,
               idioma: currentLang,
-              valor: targetValor,
-              email: email
+              email: email,
+              valor: targetValor
             })
           });
 
-          const data = await resp.json();
-          if (!resp.ok) {
+          const rawText = await resp.text();
+          let data = null;
+          try {
+            data = rawText ? JSON.parse(rawText) : null;
+          } catch (_parseErr) {
+            data = null;
+          }
+
+          if (!resp.ok || !data || data.ok === false) {
+            const apiMsg = (data && (data.error || data.message || data.detail))
+              || (rawText && rawText.length < 180 ? rawText : "");
+            throw new Error(apiMsg || `${t.pix_err_api} (HTTP ${resp.status})`);
+          }
+
+          activeCodigo = String(data.codigo || data.id || data.txid || "").trim();
+          const qrRaw = String(
+            data.qr_image_url
+            || data.qr_code_url
+            || data.qr_code_base64
+            || data.qrcode_base64
+            || data.qr_code_image
+            || data.imagem_qrcode
+            || ""
+          ).trim();
+          const copiaCola = String(
+            data.pix_copia_cola
+            || data.pix_copia_e_cola
+            || data.copia_e_cola
+            || data.qr_code
+            || data.payload
+            || data.emv
+            || ""
+          ).trim();
+
+          if (!qrRaw && !copiaCola && data.pago !== true) {
             throw new Error((data && (data.error || data.message)) || t.pix_err_api);
           }
 
-          activeCodigo = String(data.codigo || data.id || data.txid || "");
-          const qrRaw = data.qr_code_base64 || data.qrcode_base64 || data.qr_code_image || data.imagem_qrcode || "";
-          const copiaCola = data.pix_copia_e_cola || data.copia_e_cola || data.qr_code || data.payload || data.emv || "";
+          const orderBox = document.getElementById("pixOrderCodeBox");
+          const orderVal = document.getElementById("pixOrderCodeValue");
+          if (orderBox && orderVal) {
+            if (activeCodigo) {
+              orderVal.textContent = activeCodigo;
+              orderBox.classList.remove("hidden");
+            } else {
+              orderVal.textContent = "";
+              orderBox.classList.add("hidden");
+            }
+          }
 
           const qrBox = document.getElementById("pixQrBox");
           const qrImg = document.getElementById("pixQrImg");
@@ -3240,6 +3282,7 @@
               : "data:image/png;base64," + qrRaw;
             qrBox.classList.remove("hidden");
           } else {
+            qrImg.removeAttribute("src");
             qrBox.classList.add("hidden");
           }
 
@@ -3255,6 +3298,7 @@
             startStatusPolling(activeCodigo);
           }
         } catch (err) {
+          console.error("[Hamally Pix Checkout] Erro ao gerar Pix:", err);
           showPixError(err && err.message ? err.message : t.pix_err_api);
         } finally {
           btn.disabled = false;
